@@ -19,7 +19,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outli
 .home-title{aspect-ratio:1200/630;display:grid;place-items:center;border:2px solid #94a3b8;border-radius:10px;background:#fff;overflow:hidden;margin-bottom:18px}
 .brand-image{display:block;width:100%;height:100%;object-fit:contain}
 .start-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
-.start-button{width:100%;min-height:52px;font-size:17px}
+.start-button{display:grid;grid-template-columns:62px minmax(0,1fr) 12px;align-items:center;gap:14px;min-height:82px;width:100%;padding:10px 16px 10px 11px;border-left:5px solid #e74c3c;font-size:16px;text-align:left}
+.start-avatar{width:60px;height:62px;padding:3px;border-radius:6px;background:#fff;object-fit:contain;pointer-events:none}
+.start-arrow{width:8px;height:8px;border-top:2px solid #ffffffb3;border-right:2px solid #ffffffb3;transform:rotate(45deg)}
 .credits-link{padding:8px 14px;background:transparent;color:#64748b;font-size:12px;font-weight:normal;box-shadow:none}
 .credits-link:hover:not(:disabled){background:#f1f5f9;color:var(--primary)}
 .credits-link:active:not(:disabled){box-shadow:none}
@@ -33,14 +35,6 @@ body.modal-open{overflow:hidden}
 .credits-list dt{color:#64748b}
 .credits-list dd{margin:0;color:var(--primary);font-weight:bold}
 .credits-close{width:100%;min-height:38px;padding:8px 14px;font-size:12px}
-.home-menu{display:grid;gap:12px}
-.menu-button{--menu-color:#e74c3c;display:grid;grid-template-columns:62px minmax(0,1fr) 12px;align-items:center;gap:14px;min-height:82px;width:100%;padding:10px 16px 10px 11px;border-left:5px solid var(--menu-color);text-align:left}
-.menu-yellow{--menu-color:#f1c40f}
-.menu-blue{--menu-color:#3498db}
-.menu-avatar{width:60px;height:62px;padding:3px;border-radius:6px;background:#fff;object-fit:contain;pointer-events:none}
-.menu-copy{min-width:0}
-.menu-label{font-size:16px;font-weight:700;line-height:1.6}
-.menu-arrow{width:8px;height:8px;border-top:2px solid #ffffffb3;border-right:2px solid #ffffffb3;transform:rotate(45deg)}
 #mode-nav{display:flex;gap:5px;width:100%;border-bottom:3px solid var(--accent);margin-bottom:18px}
 .tab-item{flex:1;padding:12px 0;background:#e2e8f0;color:var(--secondary);font-size:14px;border-radius:8px 8px 0 0;box-shadow:none}
 .tab-item:hover:not(:disabled){background:#cbd5e1}
@@ -92,14 +86,14 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
 #frame-box{width:100%;line-height:0}
 #game-frame{display:block;width:100%;height:680px;border:0;background:transparent}
 @media(min-width:769px){body[data-page=training] .app{width:740px}.training-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:500px){body{padding:12px}.app{padding:14px}.menu-button{grid-template-columns:54px minmax(0,1fr) 10px;gap:10px;padding:9px 12px 9px 9px;min-height:76px}.menu-avatar{width:52px;height:54px}.menu-label{font-size:15px}.record-sheet{padding:11px 11px 0}.record-heading{gap:8px}.record-heading h2{font-size:12px}.record-value{font-size:20px}.record-message{font-size:10px}.campaign-scores{gap:10px}.campaign-score .record-value{font-size:18px}}
+@media(max-width:500px){body{padding:12px}.app{padding:14px}.start-button{grid-template-columns:54px minmax(0,1fr) 10px;gap:10px;padding:9px 12px 9px 9px;min-height:76px;font-size:15px}.start-avatar{width:52px;height:54px}.record-sheet{padding:11px 11px 0}.record-heading{gap:8px}.record-heading h2{font-size:12px}.record-value{font-size:20px}.record-message{font-size:10px}.campaign-scores{gap:10px}.campaign-score .record-value{font-size:18px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
 </style>
 </head>
 <body>
 <main class="app">
-  <nav id="mode-nav" aria-label="メニュー" hidden>
+  <nav id="mode-nav" aria-label="モード" hidden>
     <button type="button" class="tab-item" data-route="campaign">3連戦</button>
     <button type="button" class="tab-item" data-route="training">特訓</button>
     <button type="button" class="tab-item" data-route="records">記録</button>
@@ -109,33 +103,16 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <img class="brand-image" src="image.png" alt="" decoding="async">
     </div>
     <div class="start-actions">
-      <button type="button" id="nav-start" class="start-button">ゲームスタート</button>
+      <button type="button" id="nav-start" class="start-button">
+        <img src="avatar.png" class="start-avatar" alt="" decoding="async">
+        <span>ゲームスタート</span><i class="start-arrow" aria-hidden="true"></i>
+      </button>
       <button type="button" id="nav-credits" class="credits-link" aria-haspopup="dialog" aria-controls="credits-dialog">クレジット</button>
     </div>
   </section>
-  <section id="menu-screen" class="screen" aria-label="メニュー" hidden>
-    <header class="page-header">
-      <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
-      <h1>メニュー</h1>
-    </header>
-    <nav class="home-menu" aria-label="遊び方を選ぶ">
-      <button type="button" id="nav-campaign" class="menu-button menu-red">
-        <img src="avatar.png" class="menu-avatar" alt="" decoding="async">
-        <span class="menu-copy"><strong class="menu-label">3連戦を始める</strong></span><i class="menu-arrow" aria-hidden="true"></i>
-      </button>
-      <button type="button" id="nav-training" class="menu-button menu-yellow">
-        <img src="avatar.png" class="menu-avatar" alt="" decoding="async">
-        <span class="menu-copy"><strong class="menu-label">ステージを選ぶ</strong></span><i class="menu-arrow" aria-hidden="true"></i>
-      </button>
-      <button type="button" id="nav-records" class="menu-button menu-blue">
-        <img src="avatar.png" class="menu-avatar" alt="" decoding="async">
-        <span class="menu-copy"><strong class="menu-label">記録を見る</strong></span><i class="menu-arrow" aria-hidden="true"></i>
-      </button>
-    </nav>
-  </section>
   <section id="training-screen" class="screen" aria-label="特訓" hidden>
     <header class="page-header">
-      <button type="button" class="back-button" data-back="menu" aria-label="メニューに戻る"><span aria-hidden="true"></span></button>
+      <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
       <h1>ステージを選ぶ</h1>
     </header>
     <div class="training-grid">
@@ -159,7 +136,7 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
   </section>
   <section id="campaign-screen" class="screen" aria-label="3連戦" hidden>
     <header class="page-header">
-      <button type="button" class="back-button" data-back="menu" aria-label="メニューに戻る"><span aria-hidden="true"></span></button>
+      <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
       <h1>3連戦</h1>
     </header>
     <section class="explanation-card" aria-label="3連戦の遊び方">
@@ -182,7 +159,7 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
   </section>
   <section id="records-screen" class="screen" aria-label="記録室" hidden>
     <header class="page-header">
-      <button type="button" class="back-button" data-back="menu" aria-label="メニューに戻る"><span aria-hidden="true"></span></button>
+      <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
       <h1>最高スコア</h1>
     </header>
     <article id="record-sheet" class="record-sheet">
@@ -733,17 +710,18 @@ function createLannuRecordRoom(options) {
   }
   function renderRoute() {
     let page = location.hash.slice(1) || 'home';
-    if (!['home', 'menu', 'training', 'campaign', 'records', 'game'].includes(page)) { navigate('home', true); return; }
+    if (page === 'menu') { navigate('campaign', true); return; }
+    if (!['home', 'training', 'campaign', 'records', 'game'].includes(page)) { navigate('home', true); return; }
     if (page === 'game' && !run) { navigate(returnPage, true); return; }
     if (page !== 'game' && run) discardGame();
     if (creditsDialog.open) creditsDialog.close();
     document.body.dataset.page = page;
-    $('mode-nav').hidden = ['home', 'menu', 'game'].includes(page);
+    $('mode-nav').hidden = page === 'home' || page === 'game';
     document.querySelectorAll('[data-route]').forEach(button => {
       const active = button.dataset.route === page; button.classList.toggle('active', active);
       if (active) button.setAttribute('aria-current', 'page'); else button.removeAttribute('aria-current');
     });
-    for (const key of ['home', 'menu', 'training', 'campaign', 'records', 'game']) $(key + '-screen').hidden = page !== key;
+    for (const key of ['home', 'training', 'campaign', 'records', 'game']) $(key + '-screen').hidden = page !== key;
     if (page === 'records') recordRoom.render();
     window.scrollTo(0, 0);
   }
@@ -878,7 +856,7 @@ function createLannuRecordRoom(options) {
     else if (data.type === 'home') goHome();
     else if (data.type === 'name' && run.state === 'result') updateName(data.name);
   });
-  $('nav-start').onclick = () => navigate('menu');
+  $('nav-start').onclick = () => navigate('campaign');
   $('nav-credits').onclick = () => {
     creditsDialog.showModal();
     document.body.classList.add('modal-open');
@@ -895,9 +873,6 @@ function createLannuRecordRoom(options) {
     if (backdropPressed && event.target === creditsDialog && outsideCredits(event)) creditsDialog.close();
     backdropPressed = false;
   });
-  $('nav-campaign').onclick = () => navigate('campaign');
-  $('nav-training').onclick = () => navigate('training');
-  $('nav-records').onclick = () => navigate('records');
   $('campaign-normal').onclick = () => startRun('campaign', false);
   $('campaign-hl').onclick = () => startRun('campaign', true);
   $('play-percival').onclick = () => startRun('percival');
@@ -917,7 +892,7 @@ function createLannuRecordRoom(options) {
   const missingHero = () => { hero.hidden = true; hero.parentElement.hidden = true; };
   hero.addEventListener('error', missingHero);
   if (hero.complete && !hero.naturalWidth) missingHero();
-  document.querySelectorAll('.menu-avatar,.record-avatar').forEach(image => {
+  document.querySelectorAll('.start-avatar,.record-avatar').forEach(image => {
     image.addEventListener('error', () => { image.style.visibility = 'hidden'; });
     if (image.complete && !image.naturalWidth) image.style.visibility = 'hidden';
   });
