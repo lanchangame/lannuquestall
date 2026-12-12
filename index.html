@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ランぬクエスト</title>
-<meta name="description" content="ランぬの修行の成果を見せつけよう！">
+<meta name="description" content="ランぬの修行の成果をジークフリートさんに見せつけよう！">
 <style>
 :root{--primary:#2c3e50;--secondary:#34495e;--accent:#3498db;--accent-light:#ebf5fb;--bg:#ecf0f1;--text:#333;color-scheme:light;font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif;background:var(--bg);color:var(--text)}
 *{box-sizing:border-box}
@@ -13,11 +13,14 @@ button{font:inherit;padding:10px 20px;background:var(--primary);color:#fff;borde
 button:hover:not(:disabled){background:var(--secondary)}
 button:active:not(:disabled){transform:scale(.97);box-shadow:0 1px 2px #0000001a}
 button:disabled{background:#94a3b8;cursor:wait;box-shadow:none}
-button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 [hidden]{display:none!important}
 .app{width:500px;max-width:100%;margin:0 auto;padding:20px;background:#fff;border:2px solid #cbd5e1;border-radius:12px;box-shadow:0 4px 15px #0000000d}
-.home-title{aspect-ratio:1200/630;display:grid;place-items:center;border:2px solid #94a3b8;border-radius:10px;background:#fff;overflow:hidden;margin-bottom:18px}
-.brand-image{display:block;width:100%;height:100%;object-fit:contain}
+.home-brand{display:grid;place-items:center;margin-bottom:14px}
+.home-logo,.record-title{display:block;width:100%;height:auto;max-height:100px;object-fit:contain}
+.brand-fallback{margin:0;font-size:24px;line-height:1.5;font-weight:bold;color:var(--primary);text-align:center}
+.home-illustration{margin-bottom:18px}
+.brand-image{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
 .start-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
 .start-button{display:grid;grid-template-columns:62px minmax(0,1fr) 12px;align-items:center;gap:14px;min-height:82px;width:100%;padding:10px 16px 10px 11px;border-left:5px solid #e74c3c;font-size:16px;text-align:left}
 .start-avatar{width:60px;height:62px;padding:3px;border-radius:6px;background:#fff;object-fit:contain;pointer-events:none}
@@ -50,16 +53,17 @@ body.modal-open{overflow:hidden}
 .explanation-card p+p{margin-top:8px}
 .selection-caption{font-size:13px;color:var(--primary);font-weight:bold;margin:0 0 12px}
 .training-grid,.campaign-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.campaign-grid{gap:24px}
+.difficulty-option h3{font-size:16px;line-height:1.5;margin:0 0 5px;color:var(--primary)}
+.difficulty-option>p{font-size:12px;line-height:1.7;margin:0 0 10px;color:#555}
 .thumbnail-button{position:relative;display:block;width:100%;aspect-ratio:1200/630;padding:0;border:2px solid #cbd5e1;border-radius:8px;background:#f8fafc;overflow:hidden;box-shadow:none}
 .thumbnail-button>img{display:block;width:100%;height:100%;object-fit:contain}
 .thumbnail-button:hover:not(:disabled){background:var(--accent-light);border-color:var(--accent)}
 .thumbnail-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:var(--primary);font-size:16px;font-weight:bold;text-align:center}
-.difficulty-badge{position:absolute;left:10px;bottom:10px;padding:6px 10px;border-radius:6px;background:#ffffffed;color:var(--primary);font-size:13px;font-weight:bold;line-height:1.6;border:1px solid #cbd5e1}
-.badge-hl{background:#ebf5fbf0;border-color:var(--accent);color:#277fb7}
-.difficulty-badge small{margin-left:6px;font-size:11px;font-weight:normal}
 .record-sheet{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px 14px 0}
-.record-identity{display:flex;align-items:center;gap:12px;padding:0 0 12px;border-bottom:1px solid #cbd5e1;font-size:15px;font-weight:bold;color:var(--primary)}
-.record-avatar{width:52px;height:58px;object-fit:contain}
+.record-brand{padding:0 0 12px;border-bottom:1px solid #cbd5e1}
+#record-list{position:relative;isolation:isolate}
+#record-list::before{content:"";position:absolute;inset:12px 8px;background:url("image2.png") center/contain no-repeat;opacity:.105;pointer-events:none;z-index:-1}
 .record-row{padding:15px 0;border-bottom:1px solid #e2e8f0}
 .record-row:last-child{border:0}
 .record-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -79,6 +83,20 @@ body.modal-open{overflow:hidden}
 .action-twitter:hover:not(:disabled){background:#2980b9}
 .record-status{font-size:11px;line-height:1.6;color:#b54848;margin:12px 0 0}
 .record-status:empty{display:none}
+.record-export-dialog{box-sizing:border-box;width:520px;max-width:calc(100% - 24px);max-height:calc(100% - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:18px;background:#fff;color:var(--text);border:2px solid #cbd5e1;border-radius:12px;box-shadow:0 8px 30px #2c3e5026;overflow-y:auto;overscroll-behavior:contain}
+.record-export-dialog[open]{display:flex;flex-direction:column;gap:12px}
+.record-export-dialog::backdrop{background:#2c3e5066}
+.record-export-dialog h2{font-size:16px;color:var(--primary);margin:0;text-align:center;flex:none}
+.export-status{margin:0;font-size:12px;line-height:1.7;color:#64748b;flex:none}
+.export-status:empty{display:none}
+.record-preview-area{min-height:0;max-height:56vh;overflow-y:auto;border:1px solid #cbd5e1;border-radius:8px;flex:1 1 auto;overscroll-behavior:contain}
+#record-preview{display:block;width:100%;height:auto;-webkit-touch-callout:default;user-select:auto}
+.export-help{font-size:11px;line-height:1.6;color:#64748b;margin:0;flex:none}
+.export-actions{display:grid;grid-template-columns:1fr;gap:8px;flex:none}
+.export-download{background:var(--primary);color:#fff;text-decoration:none;border-radius:8px;font-weight:bold;box-shadow:0 2px 4px #0000001a}
+.export-download:hover{background:var(--secondary)}
+.export-close{background:#e2e8f0;color:var(--primary);box-shadow:none}
+.export-close:hover:not(:disabled){background:#cbd5e1}
 body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;box-shadow:none}
 .game-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .game-back{width:32px;height:32px;flex-basis:32px}
@@ -139,8 +157,12 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
     <button type="button" class="tab-item" data-route="records">記録</button>
   </nav>
   <section id="home-screen" class="screen home-screen" aria-label="ホーム">
-    <div class="home-title">
-      <img class="brand-image" src="image.png" alt="" decoding="async">
+    <div class="home-brand">
+      <img class="home-logo" src="title.png" alt="ランぬクエスト" data-title-image decoding="async">
+      <h1 class="brand-fallback" hidden>ランぬクエスト</h1>
+    </div>
+    <div class="home-illustration">
+      <img class="brand-image" src="illust.png" alt="" decoding="async">
     </div>
     <div class="start-actions">
       <button type="button" id="nav-start" class="start-button">
@@ -181,20 +203,26 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
     </header>
     <section class="explanation-card" aria-label="3連戦の遊び方">
       <p>パーシヴァル → ヴェイン → ジークフリートさん</p>
-      <p>ライフは回復しません。あまりクリアできないと思います。</p>
+      <p>ライフ5。ステージ間の回復なし。失敗したステージはやり直せます。</p>
     </section>
-    <p class="selection-caption">ジークフリートさんの難易度</p>
+    <h2 class="selection-caption">ジークフリートさんの難易度</h2>
     <div class="campaign-grid">
-      <button type="button" id="campaign-normal" class="thumbnail-button difficulty-card" aria-label="手加減ジークフリートさん">
-        <img src="assets/siegfried/image.png" alt="ジークフリートさん" loading="lazy" decoding="async">
-        <span class="thumbnail-fallback" hidden>ジークフリートさん</span>
-        <span class="difficulty-badge">こっちで始める <small>ちょっと手加減してくれます。</small></span>
-      </button>
-      <button type="button" id="campaign-hl" class="thumbnail-button difficulty-card" aria-label="ジークフリートさん HL">
-        <img src="assets/siegfried_hl/image.png" alt="ジークフリートさんHL" loading="lazy" decoding="async">
-        <span class="thumbnail-fallback" hidden>ジークフリートさんHL</span>
-        <span class="difficulty-badge badge-hl">こっちで始める <small>難易度が高いですが高得点が出ます。</small></span>
-      </button>
+      <section class="difficulty-option" aria-labelledby="difficulty-normal-title">
+        <h3 id="difficulty-normal-title">ふつう</h3>
+        <p id="difficulty-normal-description">ちょっと手加減してくれます。</p>
+        <button type="button" id="campaign-normal" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（ふつう）" aria-describedby="difficulty-normal-description">
+          <img src="assets/siegfried/image.png" alt="ジークフリートさん" loading="lazy" decoding="async">
+          <span class="thumbnail-fallback" hidden>ジークフリートさん</span>
+        </button>
+      </section>
+      <section class="difficulty-option" aria-labelledby="difficulty-hl-title">
+        <h3 id="difficulty-hl-title">むずかしい</h3>
+        <p id="difficulty-hl-description">難易度が高い代わりに、得点が1.5倍になります。</p>
+        <button type="button" id="campaign-hl" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（むずかしい）" aria-describedby="difficulty-hl-description">
+          <img src="assets/siegfried_hl/image.png" alt="ジークフリートさんHL" loading="lazy" decoding="async">
+          <span class="thumbnail-fallback" hidden>ジークフリートさんHL</span>
+        </button>
+      </section>
     </div>
   </section>
   <section id="records-screen" class="screen" aria-label="記録室" hidden>
@@ -203,11 +231,14 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <h1>最高スコア</h1>
     </header>
     <article id="record-sheet" class="record-sheet">
-      <div class="record-identity"><img src="avatar.png" alt="" class="record-avatar" decoding="async"><span id="record-name"></span></div>
+      <div class="record-brand">
+        <img class="record-title" src="title.png" alt="ランぬクエスト" data-title-image decoding="async">
+        <p class="brand-fallback" hidden>ランぬクエスト</p>
+      </div>
       <div id="record-list"></div>
     </article>
     <div class="record-actions">
-      <button type="button" id="record-png" class="action-button">画像を保存</button>
+      <button type="button" id="record-png" class="action-button" aria-haspopup="dialog" aria-controls="record-export-dialog">画像を保存</button>
       <button type="button" id="record-twitter" class="action-button action-twitter">Xに投稿</button>
     </div>
     <p id="record-status" class="record-status" role="status" aria-live="polite"></p>
@@ -230,6 +261,19 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
   </dl>
   <p class="credits-thanks">本当にいつもありがとうございます。</p>
   <button type="button" id="close-credits" class="credits-close" autofocus>閉じる</button>
+</dialog>
+<dialog id="record-export-dialog" class="record-export-dialog" aria-labelledby="record-export-title">
+  <h2 id="record-export-title">記録の画像</h2>
+  <p id="record-export-status" class="export-status" role="status" aria-live="polite"></p>
+  <div id="record-preview-area" class="record-preview-area" hidden>
+    <img id="record-preview" alt="最高スコアとランぬのメッセージ">
+  </div>
+  <p id="record-export-help" class="export-help" hidden>画像の長押し・右クリックでも保存できます。</p>
+  <div class="export-actions">
+    <a id="record-download" class="action-button export-download" download="lannu-records.png" target="_blank" rel="noopener" hidden>ダウンロード</a>
+    <button type="button" id="record-share-image" class="action-button action-twitter" hidden>画像を保存・共有</button>
+    <button type="button" id="record-export-close" class="action-button export-close" autofocus>閉じる</button>
+  </div>
 </dialog>
 <dialog id="campaign-clear-dialog" class="clear-dialog" aria-labelledby="campaign-clear-title" aria-describedby="campaign-clear-message">
   <div class="clear-halo" aria-hidden="true"></div>
@@ -488,6 +532,10 @@ function createLannuRecordRoom(options) {
   const keys = ['percival', 'vane', 'siegfried', 'siegfried_hl'];
   const labels = ['パーシヴァル', 'ヴェイン', 'ジークフリートさん', 'ジークフリートさん HL'];
   const tones = ['#e5414e', '#dbab27', '#357cdf', '#6d63bb', '#253a57'];
+  const exportDialog = $('record-export-dialog');
+  let exportGeneration = 0;
+  let exportUrl = '';
+  let exportFile = null;
   function choose(pool, seed) {
     let hash = 2166136261;
     for (const character of String(seed)) hash = Math.imul(hash ^ character.codePointAt(0), 16777619) >>> 0;
@@ -531,7 +579,6 @@ function createLannuRecordRoom(options) {
   }
   function render() {
     const view = snapshot();
-    $('record-name').textContent = view.name;
     $('record-list').replaceChildren();
     for (const row of view.rows) {
       const article = document.createElement('section'); article.className = 'record-row'; article.dataset.record = row.key;
@@ -617,11 +664,11 @@ function createLannuRecordRoom(options) {
     roundBox(64, panelY, 1072, panelHeight, 22);
     context.fillStyle = 'rgba(255,255,255,.46)'; context.fill();
     context.strokeStyle = 'rgba(143,190,223,.42)'; context.lineWidth = 1; context.stroke();
-    if (pictures.avatar) {
+    if (pictures.watermark) {
       context.save();
       roundBox(64, panelY, 1072, panelHeight, 22); context.clip();
       context.globalAlpha = .105;
-      contain(context, pictures.avatar, 165, panelY + 12, 870, panelHeight - 24);
+      contain(context, pictures.watermark, 165, panelY + 12, 870, panelHeight - 24);
       context.restore();
     }
     let y = panelY + 12;
@@ -656,23 +703,80 @@ function createLannuRecordRoom(options) {
       catch (error) { reject(error); }
     });
   }
+  function pngDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result);
+      reader.onerror = reject;
+      reader.readAsDataURL(blob);
+    });
+  }
+  function cancelExport() {
+    exportGeneration++;
+    $('record-png').disabled = false;
+    $('record-png').textContent = '画像を保存';
+    document.body.classList.remove('modal-open');
+  }
+  function closePreview() {
+    if (exportDialog.open) exportDialog.close();
+    cancelExport();
+  }
+  exportDialog.addEventListener('close', () => { if (!exportDialog.open) cancelExport(); });
+  $('record-export-close').onclick = closePreview;
   async function savePng() {
     const button = $('record-png'); if (button.disabled) return;
-    button.disabled = true; $('record-status').textContent = '';
+    const generation = ++exportGeneration;
+    button.disabled = true; button.textContent = '画像を作成中…'; $('record-status').textContent = '';
+    $('record-export-status').textContent = '画像を作成中…';
+    $('record-preview-area').hidden = true;
+    $('record-export-help').hidden = true;
+    $('record-download').hidden = true;
+    $('record-share-image').hidden = true;
+    exportFile = null;
+    if (!exportDialog.open) exportDialog.showModal();
+    document.body.classList.add('modal-open');
     try {
-      if (document.fonts) await document.fonts.ready;
+      if (document.fonts) await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1500))]);
       const view = snapshot();
-      const [title, avatar] = await Promise.all([localPicture('title.png'), localPicture('avatar.png')]);
+      const [title, watermark] = await Promise.all([localPicture('title.png'), localPicture('image2.png')]);
       let blob;
-      try { blob = await pngBlob(drawSheet(view, { title, avatar })); }
+      try { blob = await pngBlob(drawSheet(view, { title, watermark })); }
       catch { blob = await pngBlob(drawSheet(view, {})); }
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a'); link.href = url; link.download = 'lannu-records.png';
-      document.body.append(link); link.click(); link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
-    } catch { $('record-status').textContent = 'PNGを保存できませんでした。'; }
-    finally { button.disabled = false; }
+      const dataUrl = await pngDataUrl(blob);
+      if (generation !== exportGeneration) return;
+      if (exportUrl) URL.revokeObjectURL(exportUrl);
+      exportUrl = URL.createObjectURL(blob);
+      $('record-preview').src = dataUrl;
+      $('record-preview-area').hidden = false;
+      $('record-download').href = exportUrl;
+      $('record-download').hidden = false;
+      $('record-export-help').hidden = false;
+      $('record-export-status').textContent = '';
+      try {
+        if (typeof File === 'function' && typeof navigator.share === 'function' && typeof navigator.canShare === 'function') {
+          const file = new File([blob], 'lannu-records.png', { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) { exportFile = file; $('record-share-image').hidden = false; }
+        }
+      } catch { /* 共有に非対応でも、プレビューとダウンロードを使用できる。 */ }
+    } catch {
+      if (generation === exportGeneration) {
+        const message = 'PNGを作成できませんでした。閉じて、もう一度お試しください。';
+        $('record-export-status').textContent = message; $('record-status').textContent = message;
+      }
+    } finally {
+      if (generation === exportGeneration) { button.disabled = false; button.textContent = '画像を保存'; }
+    }
   }
+  $('record-share-image').onclick = async () => {
+    if (!exportFile) return;
+    const button = $('record-share-image'); button.disabled = true;
+    try {
+      await navigator.share({ files: [exportFile], title: 'ランぬクエストの記録' });
+      $('record-export-status').textContent = '';
+    } catch (error) {
+      if (error.name !== 'AbortError') $('record-export-status').textContent = '共有できませんでした。画像の長押し、またはダウンロードで保存してください。';
+    } finally { button.disabled = false; }
+  };
   function share() {
     const view = snapshot();
     const lines = ['【ランぬクエスト】' + view.name + 'の記録'];
@@ -688,7 +792,7 @@ function createLannuRecordRoom(options) {
   }
   $('record-png').onclick = savePng;
   $('record-twitter').onclick = share;
-  return { render, messageFor };
+  return { render, messageFor, closePreview };
 }
 
 function createLannuClearCelebration() {
@@ -845,6 +949,7 @@ function createLannuClearCelebration() {
     if (page === 'game' && !run) { navigate(returnPage, true); return; }
     if (page !== 'game' && run) discardGame();
     if (creditsDialog.open) creditsDialog.close();
+    recordRoom.closePreview();
     celebration.close();
     document.body.dataset.page = page;
     $('mode-nav').hidden = page === 'home' || page === 'game';
@@ -1025,8 +1130,16 @@ function createLannuClearCelebration() {
   const hero = document.querySelector('.brand-image');
   const missingHero = () => { hero.hidden = true; hero.parentElement.hidden = true; };
   hero.addEventListener('error', missingHero);
+  hero.addEventListener('load', () => { hero.hidden = false; hero.parentElement.hidden = false; });
   if (hero.complete && !hero.naturalWidth) missingHero();
-  document.querySelectorAll('.start-avatar,.record-avatar').forEach(image => {
+  document.querySelectorAll('[data-title-image]').forEach(image => {
+    const fallback = image.nextElementSibling;
+    const missing = () => { image.hidden = true; fallback.hidden = false; };
+    image.addEventListener('error', missing);
+    image.addEventListener('load', () => { image.hidden = false; fallback.hidden = true; });
+    if (image.complete && !image.naturalWidth) missing();
+  });
+  document.querySelectorAll('.start-avatar').forEach(image => {
     image.addEventListener('error', () => { image.style.visibility = 'hidden'; });
     if (image.complete && !image.naturalWidth) image.style.visibility = 'hidden';
   });
