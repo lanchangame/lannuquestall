@@ -63,13 +63,12 @@ body.modal-open{overflow:hidden}
 .back-button{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;background:#e2e8f0;color:var(--secondary);padding:0;box-shadow:none}
 .back-button:hover:not(:disabled){background:#cbd5e1}
 .back-button span{display:block;width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateX(2px) rotate(45deg)}
-.selection-caption{font-size:16px;line-height:1.5;color:var(--primary);font-weight:bold;margin:0 0 16px}
+.campaign-record{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 20px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:14px;line-height:1.8;color:var(--primary)}
+.campaign-record strong{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .training-grid,.campaign-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .campaign-grid{gap:28px}
 .difficulty-option h3{font-size:16px;line-height:1.5;margin:0 0 8px;color:var(--primary)}
 .difficulty-option>p{font-size:14px;line-height:1.8;margin:0 0 12px;color:#555}
-.difficulty-option>.campaign-best{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;color:var(--primary)}
-.campaign-best strong{font-size:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
 .thumbnail-button{position:relative;display:block;width:100%;aspect-ratio:1200/630;padding:0;border:2px solid #cbd5e1;border-radius:8px;background:#f8fafc;overflow:hidden;box-shadow:none}
 .thumbnail-button>img{display:block;width:100%;height:100%;object-fit:contain}
 .thumbnail-button:hover:not(:disabled){background:var(--accent-light);border-color:var(--accent)}
@@ -85,8 +84,12 @@ body.modal-open{overflow:hidden}
 .record-value{color:var(--primary);font-size:22px;line-height:1.3;font-weight:bold;white-space:nowrap;font-variant-numeric:tabular-nums}
 .record-value small{font-size:10px;font-weight:normal;margin-left:3px}
 .record-empty{color:#94a3b8}
-.record-message{display:flex;gap:8px;color:#64748b;font-size:11px;line-height:1.7;margin:8px 0 0;overflow-wrap:anywhere}
-.record-speaker{flex:none;font-size:10px;color:#94a3b8}
+.record-message{color:#64748b;font-size:11px;line-height:1.7;margin:8px 0 0;overflow-wrap:anywhere;white-space:pre-line}
+.record-comment-tabs{display:flex;gap:5px;border-bottom:2px solid var(--accent);margin-bottom:15px}
+.sub-tab-btn{flex:1;text-align:center;padding:10px 4px;background:#e2e8f0;color:var(--secondary);font-size:14px;font-weight:bold;border-radius:6px 6px 0 0;box-shadow:none;transform:none;transition:none}
+.sub-tab-btn:hover:not(:disabled){background:#cbd5e1}
+.sub-tab-btn:active:not(:disabled){transform:none;box-shadow:none}
+.sub-tab-btn.active,.sub-tab-btn.active:hover:not(:disabled){background:var(--accent);color:#fff}
 .campaign-scores{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:9px}
 .campaign-score{display:flex;align-items:baseline;justify-content:space-between;gap:5px}
 .campaign-score>span{font-size:11px;color:#64748b;font-weight:bold}
@@ -179,13 +182,13 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <img class="brand-image" src="illust.png" alt="" decoding="async">
     </div>
     <div class="start-actions">
-      <button type="button" id="nav-start" class="start-button">
-        <img src="avatar.png" class="start-avatar" alt="" decoding="async">
-        <span>ゲームスタート</span><i class="start-arrow" aria-hidden="true"></i>
-      </button>
       <button type="button" id="nav-howto" class="start-button howto-button" aria-haspopup="dialog" aria-controls="howto-dialog">
         <img src="avatar.png" class="start-avatar" alt="" decoding="async">
         <span>遊び方</span><i class="start-arrow" aria-hidden="true"></i>
+      </button>
+      <button type="button" id="nav-start" class="start-button">
+        <img src="avatar.png" class="start-avatar" alt="" decoding="async">
+        <span>ゲームスタート</span><i class="start-arrow" aria-hidden="true"></i>
       </button>
       <button type="button" id="nav-credits" class="credits-link" aria-haspopup="dialog" aria-controls="credits-dialog">クレジット</button>
     </div>
@@ -219,27 +222,22 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
       <h1>3人抜きに挑戦だ！</h1>
     </header>
-    <h2 class="selection-caption">ジークフリートさんの難易度</h2>
+    <p class="campaign-record">
+      <span>最高スコア</span>
+      <strong id="campaign-best">—</strong>
+    </p>
     <div class="campaign-grid">
       <section class="difficulty-option" aria-labelledby="difficulty-normal-title">
-        <h3 id="difficulty-normal-title">ふつう</h3>
-        <p id="difficulty-normal-description">ちょっと手加減してくれます。</p>
-        <p class="campaign-best">
-          <span>最高スコア</span>
-          <strong id="campaign-best-normal">—</strong>
-        </p>
+        <h3 id="difficulty-normal-title">難易度:ふつう</h3>
+        <p id="difficulty-normal-description">ジークフリートさんがちょっと手加減してくれます。</p>
         <button type="button" id="campaign-normal" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（ふつう）" aria-describedby="difficulty-normal-description">
           <img src="assets/siegfried/image.png" alt="VSジークフリートさん" loading="lazy" decoding="async">
           <span class="thumbnail-fallback" hidden>VSジークフリートさん</span>
         </button>
       </section>
       <section class="difficulty-option" aria-labelledby="difficulty-hl-title">
-        <h3 id="difficulty-hl-title">むずかしい</h3>
-        <p id="difficulty-hl-description">難易度が高い代わりに、得点が1.5倍になります。</p>
-        <p class="campaign-best">
-          <span>最高スコア</span>
-          <strong id="campaign-best-hl">—</strong>
-        </p>
+        <h3 id="difficulty-hl-title">難易度:むずかしい</h3>
+        <p id="difficulty-hl-description">本気のジークフリートさんと手合わせ。得点は1.5倍になります。</p>
         <button type="button" id="campaign-hl" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（むずかしい）" aria-describedby="difficulty-hl-description">
           <img src="assets/siegfried_hl/image.png" alt="VSジークフリートさんHL" loading="lazy" decoding="async">
           <span class="thumbnail-fallback" hidden>VSジークフリートさんHL</span>
@@ -252,7 +250,11 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
       <h1>最高スコア</h1>
     </header>
-    <article id="record-sheet" class="record-sheet">
+    <div id="record-comment-tabs" class="record-comment-tabs" role="tablist" aria-label="コメントの種類">
+      <button type="button" id="record-tab-lannu" class="sub-tab-btn active" role="tab" aria-selected="true" aria-controls="record-sheet" data-comment-source="lannu">ランぬのコメント</button>
+      <button type="button" id="record-tab-opponents" class="sub-tab-btn" role="tab" aria-selected="false" aria-controls="record-sheet" tabindex="-1" data-comment-source="opponents">3人のコメント</button>
+    </div>
+    <article id="record-sheet" class="record-sheet" role="tabpanel" aria-labelledby="record-tab-lannu">
       <div class="record-brand">
         <img class="record-title" src="title.png" alt="ランぬクエスト" data-title-image decoding="async">
         <p class="brand-fallback" hidden>ランぬクエスト</p>
@@ -850,6 +852,7 @@ ready: 記録がないとき
     "<!DOCTYPE html>",
     "<html lang=\"ja\">",
     "<head>",
+    "\u003cscript>const lannuClockOrigin=Date.now()-performance.now();function lannuNow(){return lannuClockOrigin+performance.now();}\u003c/script>",
     "    <meta charset=\"UTF-8\">",
     "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
     "    <title>ランぬクエスト VSパーシヴァル</title>",
@@ -1049,7 +1052,7 @@ ready: 記録がないとき
     "            playSE('start');",
     "            startScreen.style.display='none'; ",
     "            gameActive=true; ",
-    "            startTime=Date.now(); ",
+    "            startTime=lannuNow(); ",
     "            lastFrameTime = 0; ",
     "            setInterval(createFire, 350); ",
     "            requestAnimationFrame(loop); ",
@@ -1080,7 +1083,7 @@ ready: 記録がないとき
     "        ",
     "        function moveFires(dtMultiplier){ ",
     "            if(!gameActive)return;",
-    "            let elapsed = Date.now() - startTime;",
+    "            let elapsed = lannuNow() - startTime;",
     "            let remaining = Math.max(0, (TIME_LIMIT - elapsed) / 1000);",
     "            timerElement.innerText = remaining.toFixed(1);",
     "",
@@ -1125,7 +1128,7 @@ ready: 記録がないとき
     "                return; ",
     "            }",
     "            ",
-    "            let t=((Date.now()-startTime)/1000).toFixed(1); ",
+    "            let t=((lannuNow()-startTime)/1000).toFixed(1); ",
     "            finalScore=Math.max(100, 20000 - Math.floor(t * 350) - damagePenalty);",
     "            ",
     "            let e=finalScore>=11250?\"★★★\\nさすがは俺の好敵手だ\\nこのいちごはくれてやろう\":",
@@ -1166,6 +1169,7 @@ ready: 記録がないとき
     "<!DOCTYPE html>",
     "<html lang=\"ja\">",
     "<head>",
+    "\u003cscript>const lannuClockOrigin=Date.now()-performance.now();function lannuNow(){return lannuClockOrigin+performance.now();}\u003c/script>",
     "    <meta charset=\"UTF-8\">",
     "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
     "    <title>ランぬクエスト VSヴェイン</title>",
@@ -1334,7 +1338,7 @@ ready: 記録がないとき
     "        displayRanking(); updateView();",
     "",
     "        function startGame(){ ",
-    "            playSE('start'); startScreen.style.display='none'; gameActive=true; startTime=Date.now(); ",
+    "            playSE('start'); startScreen.style.display='none'; gameActive=true; startTime=lannuNow(); ",
     "            lastFrameTime = 0;",
     "            setInterval(createEnemy, 250); ",
     "            setInterval(createDog, 4500); ",
@@ -1405,7 +1409,7 @@ ready: 記録がないとき
     "",
     "        function moveEntities(dtMultiplier){",
     "            if(!gameActive)return;",
-    "            let elapsed = Date.now() - startTime; let remaining = Math.max(0, (TIME_LIMIT - elapsed) / 1000); timerElement.innerText = remaining.toFixed(1);",
+    "            let elapsed = lannuNow() - startTime; let remaining = Math.max(0, (TIME_LIMIT - elapsed) / 1000); timerElement.innerText = remaining.toFixed(1);",
     "            if (remaining <= 10) { timerElement.classList.add('timer-hurry'); if (Math.floor(remaining) < lastTickSecond && remaining <= 5) { playSE('tick'); lastTickSecond = Math.floor(remaining); }",
     "            } else { timerElement.classList.remove('timer-hurry'); }",
     "            if (elapsed >= TIME_LIMIT) { gameActive = false; showResult(false, true); return; }",
@@ -1436,7 +1440,7 @@ ready: 記録がないとき
     "                inputArea.style.display=\"none\"; btnSave.style.display=btnShare.style.display=\"none\"; btnRetry.style.display=\"block\";",
     "                if(!isTimeUp) btnContinue.style.display=\"block\"; return; ",
     "            }",
-    "            let t=((Date.now()-startTime)/1000).toFixed(1); ",
+    "            let t=((lannuNow()-startTime)/1000).toFixed(1); ",
     "            finalScore = hasContinued ? 0 : Math.max(100, 28000 - Math.floor(t * 600) - damagePenalty + dogPoints);",
     "            let rating = hasContinued ? \"【コンティニューしてクリア】\\nランちゃん、部屋散らかしてるだろ！<br>これ食べたら片付けな！\" : (finalScore>=18000?\"★★★\\nランちゃん、お疲れさま！<br>休憩にクッキーはどうだ？\":finalScore>=10000?\"★★☆\\nクッキー焼いたぜ！<br>ランちゃんって甘いものが好きだよな～！\":\"★☆☆\\nランちゃん、部屋に足の踏み場ないじゃん！\");",
     "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`うまそうなクッキーだ！<br><br>${rating.replace(/\\n/g,'<br>')}<br><br>タイム: ${t}秒 / スコア: ${finalScore}点`;",
@@ -1475,6 +1479,7 @@ ready: 記録がないとき
     "<!DOCTYPE html>",
     "<html lang=\"ja\">",
     "<head>",
+    "\u003cscript>const lannuClockOrigin=Date.now()-performance.now();function lannuNow(){return lannuClockOrigin+performance.now();}\u003c/script>",
     "    <meta charset=\"UTF-8\">",
     "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
     "    <title>ランぬクエスト VSジークフリートさん</title>",
@@ -1665,7 +1670,7 @@ ready: 記録がないとき
     "        }",
     "",
     "        function startGame(){ ",
-    "            playSE('start'); startScreen.style.display='none'; gameActive=true; startTime=Date.now(); ",
+    "            playSE('start'); startScreen.style.display='none'; gameActive=true; startTime=lannuNow(); ",
     "            lastFrameTime = 0;",
     "            setInterval(createEnemy, 280); requestAnimationFrame(loop); ",
     "        }",
@@ -1701,7 +1706,7 @@ ready: 記録がないとき
     "",
     "        function useDodge() {",
     "            if(!gameActive || dodgeRemaining <= 0) return;",
-    "            lastDodgePressTime = Date.now();",
+    "            lastDodgePressTime = lannuNow();",
     "            dodgeWasSuccessful = false;",
     "            dodgeRemaining--; dodgeActive = true;",
     "            if(dodgeTimer) clearTimeout(dodgeTimer);",
@@ -1771,7 +1776,7 @@ ready: 記録がないとき
     "                        updateView();",
     "                    } else if(invincibilityFrames <= 0) {",
     "                        life--; damagePenalty+=5000; invincibilityFrames=60; ",
-    "                        if(Date.now() - lastDodgePressTime < 1000) {",
+    "                        if(lannuNow() - lastDodgePressTime < 1000) {",
     "                            dodgeWasSuccessful = true;",
     "                            playSE('failed'); ",
     "                            showPopText('FAILED...', player.x, player.y, '#ff3300');",
@@ -1792,7 +1797,7 @@ ready: 記録がないとき
     "            lastFrameTime = timestamp;",
     "            let dtMultiplier = dt / (1000 / 60);",
     "",
-    "            let elapsed = Date.now() - startTime; let remaining = Math.max(0, (TIME_LIMIT - elapsed) / 1000);",
+    "            let elapsed = lannuNow() - startTime; let remaining = Math.max(0, (TIME_LIMIT - elapsed) / 1000);",
     "            timerElement.innerText = remaining.toFixed(1);",
     "            if (elapsed >= TIME_LIMIT) { gameActive = false; showResult(false, true); return; }",
     "            if(invincibilityFrames>0)invincibilityFrames -= dtMultiplier;",
@@ -1808,9 +1813,9 @@ ready: 記録がないとき
     "                inputArea.style.display=\"none\"; btnSave.style.display=btnShare.style.display=\"none\"; ",
     "                if(!isTimeUp) btnContinue.style.display=\"block\"; return; ",
     "            }",
-    "            finalScore=hasContinued ? 0 : Math.max(100,50000-Math.floor(((Date.now()-startTime)/1000)*1200)-damagePenalty+dodgeBonus);",
+    "            finalScore=hasContinued ? 0 : Math.max(100,50000-Math.floor(((lannuNow()-startTime)/1000)*1200)-damagePenalty+dodgeBonus);",
     "            let r = hasContinued ? \"【コンティニューしてクリア】\\n次は一度も倒れずに並び立ってみせろ！\" : (finalScore>=22000?\"★★★\\n強くなったな、フェードラッヘは安泰だ\":finalScore>=10000?\"★★☆\\nなかなかやるな、ランスロット\":\"★☆☆\\nもっと手合わせをしてやろうか？\");",
-    "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`フェードラッヘはまかせてください！<br><br>${r.replace(/\\n/g,'<br>')}<br><br>タイム: ${((Date.now()-startTime)/1000).toFixed(1)}秒 / スコア: ${finalScore}点`;",
+    "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`フェードラッヘはまかせてください！<br><br>${r.replace(/\\n/g,'<br>')}<br><br>タイム: ${((lannuNow()-startTime)/1000).toFixed(1)}秒 / スコア: ${finalScore}点`;",
     "            shareText=`【非公式同人ゲーム ランぬクエストVSジークフリートさん】をクリア！ 評価: ${r.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストジークフリートさん戦 https://lannuquestvsg.lanchangame.com`;",
     "            inputArea.style.display=\"block\"; btnSave.style.display=btnShare.style.display=\"block\"; btnRetry.style.display=\"none\";",
     "        }",
@@ -1832,6 +1837,7 @@ ready: 記録がないとき
     "<!DOCTYPE html>",
     "<html lang=\"ja\">",
     "<head>",
+    "\u003cscript>const lannuClockOrigin=Date.now()-performance.now();function lannuNow(){return lannuClockOrigin+performance.now();}\u003c/script>",
     "    <meta charset=\"UTF-8\">",
     "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">",
     "    <title>ランぬクエスト VSジークフリートさんＨＬ</title>",
@@ -2023,8 +2029,8 @@ ready: 記録がないとき
     "        function startGame(){ ",
     "            if(gameStartedOnce) return;",
     "            gameStartedOnce = true;",
-    "            playSE('start'); startScreen.style.display='none'; gameActive=true; startTime=Date.now(); ",
-    "            lastFrameTime = Date.now();",
+    "            playSE('start'); startScreen.style.display='none'; gameActive=true; startTime=lannuNow(); ",
+    "            lastFrameTime = lannuNow();",
     "            accumulator = 0;",
     "            enemySpawnTimer = 0;",
     "            requestAnimationFrame(loop); ",
@@ -2061,7 +2067,7 @@ ready: 記録がないとき
     "",
     "        function useDodge() {",
     "            if(!gameActive || dodgeRemaining <= 0) return;",
-    "            lastDodgePressTime = Date.now();",
+    "            lastDodgePressTime = lannuNow();",
     "            dodgeWasSuccessful = false;",
     "            dodgeRemaining--; dodgeActive = true;",
     "            if(dodgeTimer) clearTimeout(dodgeTimer);",
@@ -2140,7 +2146,7 @@ ready: 記録がないとき
     "                        doDodge = true;",
     "                    } else if(invincibilityFrames <= 0) {",
     "                        life--; damagePenalty += 7500; invincibilityFrames = 60; ",
-    "                        if(Date.now() - lastDodgePressTime < 1000) {",
+    "                        if(lannuNow() - lastDodgePressTime < 1000) {",
     "                            dodgeWasSuccessful = true;",
     "                            playSE('failed'); ",
     "                            showPopText('FAILED...', player.x, player.y, '#ff3300');",
@@ -2186,14 +2192,11 @@ ready: 記録がないとき
     "            if(!gameActive)return;",
     "            requestAnimationFrame(loop);",
     "            ",
-    "            let now = Date.now();",
+    "            let now = lannuNow();",
     "            let dt = now - lastFrameTime;",
     "            lastFrameTime = now;",
     "            ",
-    "            if (dt > 1000) {",
-    "                startTime += (dt - fpsInterval);",
-    "                dt = fpsInterval;",
-    "            }",
+    "            dt = Math.max(0, Math.min(dt, 250));",
     "            ",
     "            accumulator += dt;",
     "            ",
@@ -2211,7 +2214,7 @@ ready: 記録がないとき
     "                accumulator -= fpsInterval;",
     "            }",
     "            ",
-    "            let elapsed = Date.now() - startTime; let remaining = Math.max(0, (TIME_LIMIT - elapsed) / 1000);",
+    "            let elapsed = lannuNow() - startTime; let remaining = Math.max(0, (TIME_LIMIT - elapsed) / 1000);",
     "            timerElement.innerText = remaining.toFixed(1);",
     "            if (elapsed >= TIME_LIMIT) { gameActive = false; showResult(false, true); return; }",
     "            updateView();",
@@ -2220,15 +2223,15 @@ ready: 記録がないとき
     "        function showResult(w, isTimeUp = false){",
     "            dialog.style.display=\"block\"; btnContinue.style.display=\"none\";",
     "            if(!w){ ",
-    "                if (!isTimeUp) gameOverTime = Date.now();",
+    "                if (!isTimeUp) gameOverTime = lannuNow();",
     "                dialogTitle.innerText = isTimeUp ? \"TIME UP\" : \"GAME OVER\"; ",
     "                dialogText.innerHTML = isTimeUp ? \"遅いぞ！<br>実戦であれば今の一瞬が命取りだ！\" : \"やっぱりジークフリートさんは最強だ…<br>修行しなおしてくるぞ！\"; ",
     "                inputArea.style.display=\"none\"; btnSave.style.display=btnShare.style.display=\"none\"; ",
     "                if(!isTimeUp) btnContinue.style.display=\"block\"; return; ",
     "            }",
-    "            finalScore=hasContinued ? 0 : Math.max(100,50000-Math.floor(((Date.now()-startTime)/1000)*800)-damagePenalty+dodgeBonus);",
+    "            finalScore=hasContinued ? 0 : Math.max(100,50000-Math.floor(((lannuNow()-startTime)/1000)*800)-damagePenalty+dodgeBonus);",
     "            let r = hasContinued ? \"【コンティニューしてクリア】\\n次は一度も倒れずに並び立ってみせろ！\" : (finalScore>=40000?\"★★★\\n強くなったな、フェードラッヘは安泰だ\":finalScore>=30000?\"★★☆\\nなかなかやるな、ランスロット\":\"★☆☆\\nもっと手合わせをしてやろうか？\");",
-    "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`フェードラッヘはまかせてください！<br><br>${r.replace(/\\n/g,'<br>')}<br><br>タイム: ${((Date.now()-startTime)/1000).toFixed(1)}秒 / スコア: ${finalScore}点`;",
+    "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`フェードラッヘはまかせてください！<br><br>${r.replace(/\\n/g,'<br>')}<br><br>タイム: ${((lannuNow()-startTime)/1000).toFixed(1)}秒 / スコア: ${finalScore}点`;",
     "            shareText=`【非公式同人ゲーム ランぬクエストVSジークフリートさんＨＬ】をクリア！ 評価: ${r.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストジークフリートさん戦ハイレベル https://lannuquestvsghl.lanchangame.com`;",
     "            inputArea.style.display=\"block\"; btnSave.style.display=btnShare.style.display=\"block\"; btnRetry.style.display=\"none\";",
     "        }",
@@ -2237,12 +2240,12 @@ ready: 記録がないとき
     "            life = 5; ",
     "            dodgeRemaining = 5; ",
     "            hasContinued = true; ",
-    "            startTime += (Date.now() - gameOverTime);",
+    "            startTime += (lannuNow() - gameOverTime);",
     "            dialog.style.display = \"none\"; ",
     "            gameActive = true; ",
     "            accumulator = 0;",
     "            enemySpawnTimer = 0;",
-    "            lastFrameTime = Date.now(); ",
+    "            lastFrameTime = lannuNow(); ",
     "            requestAnimationFrame(loop); ",
     "            updateView(); ",
     "        };",
@@ -2344,6 +2347,26 @@ ready: 記録がないとき
   window.setInterval = function (...args) {
     const handle = nativeInterval(...args); transientIntervals.push(handle); return handle;
   };
+  const nativeFrame = window.requestAnimationFrame.bind(window);
+  const cancelNativeFrame = window.cancelAnimationFrame.bind(window);
+  let gameFrame = 0;
+  window.requestAnimationFrame = function (callback) {
+    if (callback !== loop) return nativeFrame(callback);
+    if (gameFrame || settled || !gameActive) return gameFrame;
+    gameFrame = nativeFrame(timestamp => { gameFrame = 0; callback(timestamp); });
+    return gameFrame;
+  };
+  window.cancelAnimationFrame = function (handle) {
+    if (handle === gameFrame) gameFrame = 0;
+    cancelNativeFrame(handle);
+  };
+  if (isSword) {
+    const originalDodge = useDodge;
+    useDodge = function () {
+      if (!gameActive || settled || dodgeActive) return;
+      originalDodge();
+    };
+  }
   const originalStart = startGame;
   startGame = function () {
     if (started || settled) return;
@@ -2351,21 +2374,27 @@ ready: 記録がないとき
   };
   function stopStage() {
     gameActive = false;
+    if (gameFrame) cancelAnimationFrame(gameFrame);
     for (const handle of transientIntervals) clearInterval(handle);
     transientIntervals = [];
     if (isSword && typeof dodgeTimer !== 'undefined' && dodgeTimer) clearTimeout(dodgeTimer);
   }
   const originalShowResult = showResult;
   showResult = function (won, timeup = false) {
-    if (settled) return;
-    if (won && Date.now() - startTime >= TIME_LIMIT) { won = false; timeup = true; }
+    if (!started || settled) return;
+    if (won && !(player.y < 120 && player.x > 100 && player.x < 170)) return;
+    const elapsed = Math.max(0, (lannuNow() - startTime) / 1000);
+    if (won && elapsed * 1000 >= TIME_LIMIT) { won = false; timeup = true; }
     settled = true; stopStage();
     originalShowResult(won, timeup);
     dialog.classList.add('result-open');
     const raw = won ? Math.max(100, Number(finalScore) || 100) : 0;
     const score = won ? Math.floor(raw * config.multiplier) : 0;
     const tier = raw >= config.thresholds[0] ? 0 : raw >= config.thresholds[1] ? 1 : 2;
-    const pool = won ? config.comments.clear[tier] : timeup ? config.comments.time : config.comments.lose;
+    const hits = Math.max(0, config.life - life);
+    const allComments = won ? config.comments.clear[tier] : timeup ? config.comments.time : config.comments.lose;
+    const candidates = hits ? allComments.filter(text => !/(?:1|１|一)回も.*ぶつから|炎を(?:すべて|全て|全部)見切/.test(text)) : allComments;
+    const pool = candidates.length ? candidates : allComments;
     const comment = pool[Math.floor(Math.random() * pool.length)];
     finalScore = score;
     if (won) {
@@ -2376,7 +2405,7 @@ ready: 記録がないとき
     btnSave.style.display = 'none'; btnShare.style.display = 'none'; inputArea.style.display = 'none';
     post('result', {
       won: Boolean(won), timeup, rawScore: raw, score, bonus: score - raw,
-      elapsed: Math.max(0, (Date.now() - startTime) / 1000), life,
+      elapsed, life, hits,
       comment, stars: won ? ['★★★', '★★☆', '★☆☆'][tier] : ''
     });
   };
@@ -2463,9 +2492,12 @@ ready: 記録がないとき
   }, true);
   document.addEventListener('visibilitychange', () => {
     clearKeys();
-    if (document.hidden && gameActive && !settled) { pauseTime = Date.now(); gameActive = false; }
+    if (document.hidden && gameActive && !settled) {
+      pauseTime = lannuNow(); gameActive = false;
+      if (gameFrame) cancelAnimationFrame(gameFrame);
+    }
     else if (!document.hidden && pauseTime !== null && !settled) {
-      startTime += Date.now() - pauseTime; pauseTime = null; lastFrameTime = config.key === 'siegfried_hl' ? Date.now() : 0;
+      startTime += lannuNow() - pauseTime; pauseTime = null; lastFrameTime = config.key === 'siegfried_hl' ? lannuNow() : 0;
       gameActive = true; requestAnimationFrame(loop);
     }
   });
@@ -2487,7 +2519,7 @@ ready: 記録がないとき
 <script>
 function createLannuRecordRoom(options) {
   'use strict';
-  const { getRecords, modeRecord, definitions, number, canStore, lannuComments } = options;
+  const { getRecords, modeRecord, definitions, number, canStore, lannuComments, opponentComments } = options;
   const $ = id => document.getElementById(id);
   const keys = ['percival', 'vane', 'siegfried', 'siegfried_hl'];
   const labels = ['パーシヴァル', 'ヴェイン', 'ジークフリートさん', 'ジークフリートさん HL'];
@@ -2496,6 +2528,10 @@ function createLannuRecordRoom(options) {
   let exportGeneration = 0;
   let exportUrl = '';
   let exportFile = null;
+  let commentSource = 'lannu';
+  const commentTabs = [...document.querySelectorAll('[data-comment-source]')];
+  const readySeed = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : String(Math.random());
+  const readyMessages = {};
   function choose(pool, seed) {
     let hash = 2166136261;
     for (const character of String(seed)) hash = Math.imul(hash ^ character.codePointAt(0), 16777619) >>> 0;
@@ -2503,7 +2539,8 @@ function createLannuRecordRoom(options) {
   }
   function readyMessage(key) {
     const dialogueKey = key === 'campaign_hl' ? 'campaign_normal' : key;
-    return choose(lannuComments[dialogueKey].ready, dialogueKey);
+    if (!readyMessages[dialogueKey]) readyMessages[dialogueKey] = choose(lannuComments[dialogueKey].ready, dialogueKey + ':' + readySeed);
+    return readyMessages[dialogueKey];
   }
   function messageFor(key, entry) {
     if (!entry) return readyMessage(key);
@@ -2516,10 +2553,30 @@ function createLannuRecordRoom(options) {
     const pool = entry.won === false ? entry.timeup ? pools.time : pools.lose : pools.clear[tier];
     return pool.includes(entry.lannuMessage) ? entry.lannuMessage : choose(pool, seed);
   }
+  function opponentMessageFor(key, entry) {
+    if (!entry) return '';
+    if (typeof entry.comment === 'string' && entry.comment.trim()) return entry.comment.slice(0, 500);
+    const dialogueKey = key === 'siegfried_hl' && entry.source === 'campaign' ? 'siegfried' : key;
+    const pools = opponentComments[dialogueKey];
+    if (!pools) return '';
+    const raw = Number(entry.rawScore) || (key === 'siegfried_hl' ? entry.score / 1.5 : entry.score);
+    const thresholds = definitions[key].thresholds;
+    const tier = raw >= thresholds[0] ? 0 : raw >= thresholds[1] ? 1 : 2;
+    const pool = entry.won === false ? entry.timeup ? pools.time : pools.lose : pools.clear[tier];
+    return choose(pool, key + ':' + entry.id + ':' + entry.score);
+  }
+  function campaignOpponentMessage(key, entry) {
+    if (!entry) return '';
+    if (!Array.isArray(entry.rows) || !entry.rows.length) return opponentMessageFor(key === 'campaign_hl' ? 'siegfried_hl' : 'siegfried', entry);
+    return entry.rows.slice(0, 3).filter(row => row && typeof row.comment === 'string').map(row => {
+      const label = String(row.label || '').slice(0, 80);
+      return label + '\n' + row.comment.slice(0, 500);
+    }).join('\n\n');
+  }
   function snapshot() {
     const rows = keys.map((key, index) => {
       const best = modeRecord(key).best;
-      return { key, label: labels[index], color: tones[index], score: best ? best.score : null, message: messageFor(key, best) };
+      return { key, label: labels[index], color: tones[index], score: best ? best.score : null, message: commentSource === 'lannu' ? messageFor(key, best) : opponentMessageFor(key, best) };
     });
     const normal = modeRecord('campaign_normal').best;
     const high = modeRecord('campaign_hl').best;
@@ -2527,8 +2584,8 @@ function createLannuRecordRoom(options) {
     rows.push({ key: 'campaign', label: '3連戦', color: tones[4], variants: [
       { label: '通常', score: normal ? normal.score : null },
       { label: 'HL', score: high ? high.score : null }
-    ], message: messageFor(winner[0], winner[1]) });
-    return { name: String(getRecords().name || 'ランぬ'), rows };
+    ], message: commentSource === 'lannu' ? messageFor(winner[0], winner[1]) : campaignOpponentMessage(winner[0], winner[1]) });
+    return { name: String(getRecords().name || 'ランぬ'), rows, commentSource };
   }
   function scoreNode(score) {
     const value = document.createElement('strong');
@@ -2539,6 +2596,12 @@ function createLannuRecordRoom(options) {
   }
   function render() {
     const view = snapshot();
+    for (const tab of commentTabs) {
+      const active = tab.dataset.commentSource === commentSource;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+      if (active) $('record-sheet').setAttribute('aria-labelledby', tab.id);
+    }
     $('record-list').replaceChildren();
     for (const row of view.rows) {
       const article = document.createElement('section'); article.className = 'record-row'; article.dataset.record = row.key;
@@ -2556,9 +2619,8 @@ function createLannuRecordRoom(options) {
         article.append(variants);
       }
       const message = document.createElement('p'); message.className = 'record-message';
-      const speaker = document.createElement('span'); speaker.className = 'record-speaker'; speaker.textContent = 'ランぬ';
-      const line = document.createElement('span'); line.textContent = row.message;
-      message.append(speaker, line); article.append(message); $('record-list').append(article);
+      message.textContent = row.message;
+      article.append(message); $('record-list').append(article);
     }
     $('record-status').textContent = '';
     $('storage-note').hidden = canStore();
@@ -2595,7 +2657,7 @@ function createLannuRecordRoom(options) {
     const font = '\"Hiragino Kaku Gothic ProN\",Meiryo,\"Noto Sans CJK JP\",sans-serif';
     context.font = '24px ' + font;
     const rows = view.rows.map(row => {
-      const lines = wrap(context, row.message, 880);
+      const lines = wrap(context, row.message, 1000);
       return { ...row, lines, height: (row.variants ? 153 : 110) + lines.length * 35 };
     });
     const panelY = 340;
@@ -2650,9 +2712,8 @@ function createLannuRecordRoom(options) {
         context.fillText(row.score === null ? '—' : number(row.score) + ' pt', 1104, y + 55); context.textAlign = 'left';
       }
       const messageY = y + (row.variants ? 151 : 106);
-      context.fillStyle = '#7aa0bd'; context.font = '700 18px ' + font; context.fillText('ランぬ', 104, messageY);
       context.fillStyle = '#547c9b'; context.font = '24px ' + font;
-      row.lines.forEach((line, index) => context.fillText(line, 192, messageY + index * 35));
+      row.lines.forEach((line, index) => context.fillText(line, 104, messageY + index * 35));
       y += row.height;
     }
     return canvas;
@@ -2698,6 +2759,7 @@ function createLannuRecordRoom(options) {
     try {
       if (document.fonts) await Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1500))]);
       const view = snapshot();
+      $('record-preview').alt = view.commentSource === 'lannu' ? '最高スコアとランぬのコメント' : '最高スコアと3人のコメント';
       const [title, watermark] = await Promise.all([localPicture('title.png'), localPicture('image2.png')]);
       let blob;
       try { blob = await pngBlob(drawSheet(view, { title, watermark })); }
@@ -2752,6 +2814,22 @@ function createLannuRecordRoom(options) {
   }
   $('record-png').onclick = savePng;
   $('record-twitter').onclick = share;
+  commentTabs.forEach((tab, index) => {
+    tab.onclick = () => {
+      if (exportDialog.open) closePreview();
+      commentSource = tab.dataset.commentSource;
+      render();
+    };
+    tab.addEventListener('keydown', event => {
+      let target = index;
+      if (event.key === 'ArrowRight') target = (index + 1) % commentTabs.length;
+      else if (event.key === 'ArrowLeft') target = (index + commentTabs.length - 1) % commentTabs.length;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = commentTabs.length - 1;
+      else return;
+      event.preventDefault(); commentTabs[target].focus(); commentTabs[target].click();
+    });
+  });
   return { render, messageFor, closePreview };
 }
 
@@ -2898,7 +2976,7 @@ function createLannuClearCelebration() {
     return records.modes[key];
   }
   const number = value => Math.max(0, Number(value) || 0).toLocaleString('ja-JP');
-  const recordRoom = createLannuRecordRoom({ getRecords: () => records, modeRecord, definitions, number, canStore: () => storageAvailable, lannuComments });
+  const recordRoom = createLannuRecordRoom({ getRecords: () => records, modeRecord, definitions, number, canStore: () => storageAvailable, lannuComments, opponentComments: comments });
   function navigate(page, replace = false) {
     const url = new URL(location.href); url.hash = page === 'home' ? '' : page;
     if (url.href !== location.href) history[replace ? 'replaceState' : 'pushState'](null, '', url.href);
@@ -2929,10 +3007,8 @@ function createLannuClearCelebration() {
     window.scrollTo(0, 0);
   }
   function renderCampaignBest() {
-    for (const [suffix, key] of [['normal', 'campaign_normal'], ['hl', 'campaign_hl']]) {
-      const best = modeRecord(key).best;
-      $('campaign-best-' + suffix).textContent = best ? number(best.score) + '点' : '—';
-    }
+    const best = ['campaign_normal', 'campaign_hl'].map(key => modeRecord(key).best).filter(Boolean);
+    $('campaign-best').textContent = best.length ? number(Math.max(...best.map(entry => entry.score))) + '点' : '—';
   }
   function createToken() {
     return typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -3009,14 +3085,23 @@ function createLannuClearCelebration() {
     if (run.state !== 'playing') return;
     const key = run.stages[run.index];
     const won = data.won === true;
-    const score = won && Number.isFinite(data.score) ? Math.max(0, Math.min(500000, Math.floor(data.score))) : 0;
+    const limits = { percival: 20000, vane: 31000, siegfried: 60000, siegfried_hl: 60000 };
+    const life = Number(data.life), elapsed = Number(data.elapsed);
+    const rawScore = won ? Number(data.rawScore) : 0;
+    if (!Number.isInteger(life) || life < 0 || life > run.checkpoints[run.index].life || !Number.isFinite(elapsed) || elapsed < 0) return;
+    if (won && (!life || !Number.isInteger(rawScore) || rawScore < 100 || rawScore > limits[key] || elapsed >= (key === 'siegfried_hl' ? 60 : 40))) return;
+    const score = won ? Math.floor(rawScore * (key === 'siegfried_hl' ? 1.5 : 1)) : 0;
+    if (data.score !== score) return;
+    const thresholds = definitions[key].thresholds;
+    const tier = rawScore >= thresholds[0] ? 0 : rawScore >= thresholds[1] ? 1 : 2;
+    const commentKey = run.campaign && key === 'siegfried_hl' ? 'siegfried' : key;
+    const pool = won ? comments[commentKey].clear[tier] : data.timeup === true ? comments[commentKey].time : comments[commentKey].lose;
+    if (typeof data.comment !== 'string' || !pool.includes(data.comment)) return;
     const entry = {
       id: run.token, runId: run.id, key, won, score,
-      rawScore: Math.max(0, Math.floor(Number(data.rawScore) || 0)),
-      bonus: Math.max(0, Math.floor(Number(data.bonus) || 0)),
-      elapsed: Math.max(0, Number(data.elapsed) || 0),
-      life: Math.max(0, Math.min(run.maxLife, Math.floor(Number(data.life) || 0))),
-      comment: String(data.comment || '').slice(0, 500), stars: String(data.stars || ''),
+      rawScore, bonus: won ? score - rawScore : 0,
+      elapsed, life, hits: run.checkpoints[run.index].life - life,
+      comment: data.comment.slice(0, 500), stars: won ? ['★★★', '★★☆', '★☆☆'][tier] : '',
       name: records.name || 'ランぬ', when: Date.now(), timeup: data.timeup === true,
       source: run.campaign ? 'campaign' : 'training', stageRetries: run.retries
     };
