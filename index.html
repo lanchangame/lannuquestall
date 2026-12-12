@@ -66,8 +66,6 @@ body.modal-open{overflow:hidden}
 .campaign-record{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 20px;padding:12px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-size:14px;line-height:1.8;color:var(--primary)}
 .campaign-record strong{font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .training-grid,.campaign-grid{display:grid;grid-template-columns:1fr;gap:12px}
-.campaign-grid{gap:28px}
-.difficulty-option h3{font-size:16px;line-height:1.5;margin:0 0 8px;color:var(--primary)}
 .difficulty-option>p{font-size:14px;line-height:1.8;margin:0 0 12px;color:#555}
 .thumbnail-button{position:relative;display:block;width:100%;aspect-ratio:1200/630;padding:0;border:2px solid #cbd5e1;border-radius:8px;background:#f8fafc;overflow:hidden;box-shadow:none}
 .thumbnail-button>img{display:block;width:100%;height:100%;object-fit:contain}
@@ -75,6 +73,10 @@ body.modal-open{overflow:hidden}
 .thumbnail-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:12px;color:var(--primary);font-size:16px;font-weight:bold;text-align:center}
 .record-sheet{background:#fff;border:1px solid #cbd5e1;border-radius:8px;padding:14px 14px 0}
 .record-brand{padding:0 0 12px;border-bottom:1px solid #cbd5e1}
+.record-owner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e2e8f0}
+.record-owner label{font-size:12px;color:#64748b;white-space:nowrap}
+#record-name{min-width:0;width:170px;max-width:65%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;color:var(--primary);font:inherit;font-size:16px;font-weight:bold;text-align:right}
+#record-name:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #record-list{position:relative;isolation:isolate}
 #record-list::before{content:"";position:absolute;inset:12px 8px;background:url("image2.png") center/contain no-repeat;opacity:.105;pointer-events:none;z-index:-1}
 .record-row{padding:15px 0;border-bottom:1px solid #e2e8f0}
@@ -85,7 +87,7 @@ body.modal-open{overflow:hidden}
 .record-value small{font-size:10px;font-weight:normal;margin-left:3px}
 .record-empty{color:#94a3b8}
 .record-message{color:#64748b;font-size:11px;line-height:1.7;margin:8px 0 0;overflow-wrap:anywhere;white-space:pre-line}
-.record-comment-tabs{display:flex;gap:5px;border-bottom:2px solid var(--accent);margin-bottom:15px}
+.sub-tabs{display:flex;gap:5px;border-bottom:2px solid var(--accent);margin-bottom:15px}
 .sub-tab-btn{flex:1;text-align:center;padding:10px 4px;background:#e2e8f0;color:var(--secondary);font-size:14px;font-weight:bold;border-radius:6px 6px 0 0;box-shadow:none;transform:none;transition:none}
 .sub-tab-btn:hover:not(:disabled){background:#cbd5e1}
 .sub-tab-btn:active:not(:disabled){transform:none;box-shadow:none}
@@ -226,17 +228,19 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <span>最高スコア</span>
       <strong id="campaign-best">—</strong>
     </p>
+    <div id="campaign-difficulty-tabs" class="sub-tabs" role="tablist" aria-label="難易度">
+      <button type="button" id="campaign-tab-normal" class="sub-tab-btn active" role="tab" aria-selected="true" aria-controls="campaign-panel-normal" data-campaign-level="normal">ふつう</button>
+      <button type="button" id="campaign-tab-hl" class="sub-tab-btn" role="tab" aria-selected="false" aria-controls="campaign-panel-hl" tabindex="-1" data-campaign-level="hl">むずかしい</button>
+    </div>
     <div class="campaign-grid">
-      <section class="difficulty-option" aria-labelledby="difficulty-normal-title">
-        <h3 id="difficulty-normal-title">難易度:ふつう</h3>
+      <section id="campaign-panel-normal" class="difficulty-option" role="tabpanel" aria-labelledby="campaign-tab-normal">
         <p id="difficulty-normal-description">ジークフリートさんがちょっと手加減してくれます。</p>
         <button type="button" id="campaign-normal" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（ふつう）" aria-describedby="difficulty-normal-description">
           <img src="assets/siegfried/image.png" alt="VSジークフリートさん" loading="lazy" decoding="async">
           <span class="thumbnail-fallback" hidden>VSジークフリートさん</span>
         </button>
       </section>
-      <section class="difficulty-option" aria-labelledby="difficulty-hl-title">
-        <h3 id="difficulty-hl-title">難易度:むずかしい</h3>
+      <section id="campaign-panel-hl" class="difficulty-option" role="tabpanel" aria-labelledby="campaign-tab-hl" hidden>
         <p id="difficulty-hl-description">本気のジークフリートさんと手合わせ。得点は1.5倍になります。</p>
         <button type="button" id="campaign-hl" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（むずかしい）" aria-describedby="difficulty-hl-description">
           <img src="assets/siegfried_hl/image.png" alt="VSジークフリートさんHL" loading="lazy" decoding="async">
@@ -250,7 +254,7 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
       <h1>最高スコア</h1>
     </header>
-    <div id="record-comment-tabs" class="record-comment-tabs" role="tablist" aria-label="コメントの種類">
+    <div id="record-comment-tabs" class="record-comment-tabs sub-tabs" role="tablist" aria-label="コメントの種類">
       <button type="button" id="record-tab-lannu" class="sub-tab-btn active" role="tab" aria-selected="true" aria-controls="record-sheet" data-comment-source="lannu">ランぬのコメント</button>
       <button type="button" id="record-tab-opponents" class="sub-tab-btn" role="tab" aria-selected="false" aria-controls="record-sheet" tabindex="-1" data-comment-source="opponents">3人のコメント</button>
     </div>
@@ -258,6 +262,10 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <div class="record-brand">
         <img class="record-title" src="title.png" alt="ランぬクエスト" data-title-image decoding="async">
         <p class="brand-fallback" hidden>ランぬクエスト</p>
+      </div>
+      <div class="record-owner">
+        <label for="record-name">プレイヤー名</label>
+        <input type="text" id="record-name" name="player-name" maxlength="8" placeholder="ランぬ" autocomplete="nickname" enterkeyhint="done" spellcheck="false">
       </div>
       <div id="record-list"></div>
     </article>
@@ -2519,12 +2527,13 @@ ready: 記録がないとき
 <script>
 function createLannuRecordRoom(options) {
   'use strict';
-  const { getRecords, modeRecord, definitions, number, canStore, lannuComments, opponentComments } = options;
+  const { getRecords, modeRecord, definitions, number, canStore, lannuComments, opponentComments, setPlayerName } = options;
   const $ = id => document.getElementById(id);
   const keys = ['percival', 'vane', 'siegfried', 'siegfried_hl'];
   const labels = ['パーシヴァル', 'ヴェイン', 'ジークフリートさん', 'ジークフリートさん HL'];
   const tones = ['#e5414e', '#dbab27', '#357cdf', '#6d63bb', '#253a57'];
   const exportDialog = $('record-export-dialog');
+  const nameInput = $('record-name');
   let exportGeneration = 0;
   let exportUrl = '';
   let exportFile = null;
@@ -2596,6 +2605,7 @@ function createLannuRecordRoom(options) {
   }
   function render() {
     const view = snapshot();
+    nameInput.value = view.name;
     for (const tab of commentTabs) {
       const active = tab.dataset.commentSource === commentSource;
       tab.classList.toggle('active', active);
@@ -2623,9 +2633,27 @@ function createLannuRecordRoom(options) {
       article.append(message); $('record-list').append(article);
     }
     $('record-status').textContent = '';
+    renderStorageNotice();
+  }
+
+  function renderStorageNotice() {
     $('storage-note').hidden = canStore();
     $('storage-note').textContent = canStore() ? '' : 'このブラウザでは記録を保存できません。';
   }
+  function savePlayerName(normalize = false) {
+    if (typeof setPlayerName !== 'function') return;
+    setPlayerName(nameInput.value);
+    if (normalize) nameInput.value = String(getRecords().name || 'ランぬ');
+    renderStorageNotice();
+  }
+  nameInput.oninput = event => { if (!event.isComposing) savePlayerName(); };
+  nameInput.addEventListener('compositionend', () => savePlayerName());
+  nameInput.onblur = () => savePlayerName(true);
+  nameInput.onkeydown = event => {
+    if (event.key === 'Enter' && !event.isComposing && event.keyCode !== 229) {
+      event.preventDefault(); nameInput.blur();
+    }
+  };
 
   function wrap(context, text, width) {
     const result = []; let line = '';
@@ -2976,7 +3004,14 @@ function createLannuClearCelebration() {
     return records.modes[key];
   }
   const number = value => Math.max(0, Number(value) || 0).toLocaleString('ja-JP');
-  const recordRoom = createLannuRecordRoom({ getRecords: () => records, modeRecord, definitions, number, canStore: () => storageAvailable, lannuComments, opponentComments: comments });
+  const recordRoom = createLannuRecordRoom({
+    getRecords: () => records, modeRecord, definitions, number, canStore: () => storageAvailable,
+    lannuComments, opponentComments: comments,
+    setPlayerName: name => {
+      records.name = String(name || '').trim().slice(0, 8) || 'ランぬ';
+      return persist();
+    }
+  });
   function navigate(page, replace = false) {
     const url = new URL(location.href); url.hash = page === 'home' ? '' : page;
     if (url.href !== location.href) history[replace ? 'replaceState' : 'pushState'](null, '', url.href);
@@ -3187,6 +3222,27 @@ function createLannuClearCelebration() {
   }
   closeOnBackdrop(creditsDialog);
   closeOnBackdrop(howtoDialog);
+  const difficultyTabs = [...document.querySelectorAll('[data-campaign-level]')];
+  function selectDifficulty(level) {
+    for (const tab of difficultyTabs) {
+      const active = tab.dataset.campaignLevel === level;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', String(active)); tab.tabIndex = active ? 0 : -1;
+      $(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+  difficultyTabs.forEach((tab, index) => {
+    tab.onclick = () => selectDifficulty(tab.dataset.campaignLevel);
+    tab.addEventListener('keydown', event => {
+      let target = index;
+      if (event.key === 'ArrowRight') target = (index + 1) % difficultyTabs.length;
+      else if (event.key === 'ArrowLeft') target = (index + difficultyTabs.length - 1) % difficultyTabs.length;
+      else if (event.key === 'Home') target = 0;
+      else if (event.key === 'End') target = difficultyTabs.length - 1;
+      else return;
+      event.preventDefault(); difficultyTabs[target].focus(); difficultyTabs[target].click();
+    });
+  });
   $('campaign-normal').onclick = () => startRun('campaign', false);
   $('campaign-hl').onclick = () => startRun('campaign', true);
   $('play-percival').onclick = () => startRun('percival');
