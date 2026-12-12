@@ -22,10 +22,12 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var
 .home-illustration{margin-bottom:18px}
 .brand-image{display:block;width:100%;height:auto;max-height:340px;object-fit:contain}
 .start-actions{display:flex;flex-direction:column;align-items:center;gap:10px}
-.home-links{display:flex;align-items:center;justify-content:center;gap:12px}
 .start-button{display:grid;grid-template-columns:62px minmax(0,1fr) 12px;align-items:center;gap:14px;min-height:82px;width:100%;padding:10px 16px 10px 11px;border-left:5px solid #e74c3c;font-size:16px;text-align:left}
 .start-avatar{width:60px;height:62px;padding:3px;border-radius:6px;background:#fff;object-fit:contain;pointer-events:none}
 .start-arrow{width:8px;height:8px;border-top:2px solid #ffffffb3;border-right:2px solid #ffffffb3;transform:rotate(45deg)}
+.howto-button{background:var(--accent-light);color:var(--primary);border-left-color:#9acdeb}
+.howto-button:hover:not(:disabled){background:#dceefa}
+.howto-button .start-arrow{border-color:#7894a9}
 .credits-link{padding:8px 14px;background:transparent;color:#64748b;font-size:12px;font-weight:normal;box-shadow:none}
 .credits-link:hover:not(:disabled){background:#f1f5f9;color:var(--primary)}
 .credits-link:active:not(:disabled){box-shadow:none}
@@ -61,16 +63,13 @@ body.modal-open{overflow:hidden}
 .back-button{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;background:#e2e8f0;color:var(--secondary);padding:0;box-shadow:none}
 .back-button:hover:not(:disabled){background:#cbd5e1}
 .back-button span{display:block;width:9px;height:9px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateX(2px) rotate(45deg)}
-.explanation-card{padding:14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;margin-bottom:20px}
-.explanation-card p{font-size:14px;color:#555;line-height:1.8;margin:0}
-.explanation-card p+p{margin-top:8px}
-.campaign-order span{display:inline-block;white-space:nowrap}
-.campaign-rules span{display:block}
 .selection-caption{font-size:16px;line-height:1.5;color:var(--primary);font-weight:bold;margin:0 0 16px}
 .training-grid,.campaign-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .campaign-grid{gap:28px}
 .difficulty-option h3{font-size:16px;line-height:1.5;margin:0 0 8px;color:var(--primary)}
 .difficulty-option>p{font-size:14px;line-height:1.8;margin:0 0 12px;color:#555}
+.difficulty-option>.campaign-best{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;color:var(--primary)}
+.campaign-best strong{font-size:inherit;font-variant-numeric:tabular-nums;white-space:nowrap}
 .thumbnail-button{position:relative;display:block;width:100%;aspect-ratio:1200/630;padding:0;border:2px solid #cbd5e1;border-radius:8px;background:#f8fafc;overflow:hidden;box-shadow:none}
 .thumbnail-button>img{display:block;width:100%;height:100%;object-fit:contain}
 .thumbnail-button:hover:not(:disabled){background:var(--accent-light);border-color:var(--accent)}
@@ -184,10 +183,11 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
         <img src="avatar.png" class="start-avatar" alt="" decoding="async">
         <span>ゲームスタート</span><i class="start-arrow" aria-hidden="true"></i>
       </button>
-      <div class="home-links">
-        <button type="button" id="nav-howto" class="credits-link" aria-haspopup="dialog" aria-controls="howto-dialog">遊び方</button>
-        <button type="button" id="nav-credits" class="credits-link" aria-haspopup="dialog" aria-controls="credits-dialog">クレジット</button>
-      </div>
+      <button type="button" id="nav-howto" class="start-button howto-button" aria-haspopup="dialog" aria-controls="howto-dialog">
+        <img src="avatar.png" class="start-avatar" alt="" decoding="async">
+        <span>遊び方</span><i class="start-arrow" aria-hidden="true"></i>
+      </button>
+      <button type="button" id="nav-credits" class="credits-link" aria-haspopup="dialog" aria-controls="credits-dialog">クレジット</button>
     </div>
   </section>
   <section id="training-screen" class="screen" aria-label="特訓" hidden>
@@ -196,56 +196,53 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       <h1>ステージを選ぶ</h1>
     </header>
     <div class="training-grid">
-      <button type="button" id="play-percival" class="thumbnail-button" aria-label="パーシヴァル">
-        <img src="assets/percival/image.png" alt="パーシヴァル" loading="lazy" decoding="async">
-        <span class="thumbnail-fallback" hidden>パーシヴァル</span>
+      <button type="button" id="play-percival" class="thumbnail-button" aria-label="VSパーシヴァル">
+        <img src="assets/percival/image.png" alt="VSパーシヴァル" loading="lazy" decoding="async">
+        <span class="thumbnail-fallback" hidden>VSパーシヴァル</span>
       </button>
-      <button type="button" id="play-vane" class="thumbnail-button" aria-label="ヴェイン">
-        <img src="assets/vane/image.png" alt="ヴェイン" loading="lazy" decoding="async">
-        <span class="thumbnail-fallback" hidden>ヴェイン</span>
+      <button type="button" id="play-vane" class="thumbnail-button" aria-label="VSヴェイン">
+        <img src="assets/vane/image.png" alt="VSヴェイン" loading="lazy" decoding="async">
+        <span class="thumbnail-fallback" hidden>VSヴェイン</span>
       </button>
-      <button type="button" id="play-siegfried" class="thumbnail-button" aria-label="ジークフリートさん">
-        <img src="assets/siegfried/image.png" alt="ジークフリートさん" loading="lazy" decoding="async">
-        <span class="thumbnail-fallback" hidden>ジークフリートさん</span>
+      <button type="button" id="play-siegfried" class="thumbnail-button" aria-label="VSジークフリートさん">
+        <img src="assets/siegfried/image.png" alt="VSジークフリートさん" loading="lazy" decoding="async">
+        <span class="thumbnail-fallback" hidden>VSジークフリートさん</span>
       </button>
-      <button type="button" id="play-siegfried-hl" class="thumbnail-button" aria-label="ジークフリートさんHL">
-        <img src="assets/siegfried_hl/image.png" alt="ジークフリートさんHL" loading="lazy" decoding="async">
-        <span class="thumbnail-fallback" hidden>ジークフリートさんHL</span>
+      <button type="button" id="play-siegfried-hl" class="thumbnail-button" aria-label="VSジークフリートさんHL">
+        <img src="assets/siegfried_hl/image.png" alt="VSジークフリートさんHL" loading="lazy" decoding="async">
+        <span class="thumbnail-fallback" hidden>VSジークフリートさんHL</span>
       </button>
     </div>
   </section>
   <section id="campaign-screen" class="screen" aria-label="3連戦" hidden>
     <header class="page-header">
       <button type="button" class="back-button" data-back="home" aria-label="ホームに戻る"><span aria-hidden="true"></span></button>
-      <h1>3連戦</h1>
+      <h1>3人抜きに挑戦だ！</h1>
     </header>
-    <section class="explanation-card" aria-label="3連戦の遊び方">
-      <p class="campaign-order">
-        <span>パーシヴァル</span>
-        <span>→ ヴェイン</span>
-        <span>→ ジークフリートさん</span>
-      </p>
-      <p class="campaign-rules">
-        <span>ライフ5。ステージ間の回復なし。</span>
-        <span>失敗したステージはやり直せます。</span>
-      </p>
-    </section>
     <h2 class="selection-caption">ジークフリートさんの難易度</h2>
     <div class="campaign-grid">
       <section class="difficulty-option" aria-labelledby="difficulty-normal-title">
         <h3 id="difficulty-normal-title">ふつう</h3>
         <p id="difficulty-normal-description">ちょっと手加減してくれます。</p>
+        <p class="campaign-best">
+          <span>最高スコア</span>
+          <strong id="campaign-best-normal">—</strong>
+        </p>
         <button type="button" id="campaign-normal" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（ふつう）" aria-describedby="difficulty-normal-description">
-          <img src="assets/siegfried/image.png" alt="ジークフリートさん" loading="lazy" decoding="async">
-          <span class="thumbnail-fallback" hidden>ジークフリートさん</span>
+          <img src="assets/siegfried/image.png" alt="VSジークフリートさん" loading="lazy" decoding="async">
+          <span class="thumbnail-fallback" hidden>VSジークフリートさん</span>
         </button>
       </section>
       <section class="difficulty-option" aria-labelledby="difficulty-hl-title">
         <h3 id="difficulty-hl-title">むずかしい</h3>
         <p id="difficulty-hl-description">難易度が高い代わりに、得点が1.5倍になります。</p>
+        <p class="campaign-best">
+          <span>最高スコア</span>
+          <strong id="campaign-best-hl">—</strong>
+        </p>
         <button type="button" id="campaign-hl" class="thumbnail-button difficulty-card" aria-label="3連戦を始める（むずかしい）" aria-describedby="difficulty-hl-description">
-          <img src="assets/siegfried_hl/image.png" alt="ジークフリートさんHL" loading="lazy" decoding="async">
-          <span class="thumbnail-fallback" hidden>ジークフリートさんHL</span>
+          <img src="assets/siegfried_hl/image.png" alt="VSジークフリートさんHL" loading="lazy" decoding="async">
+          <span class="thumbnail-fallback" hidden>VSジークフリートさんHL</span>
         </button>
       </section>
     </div>
@@ -282,14 +279,14 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
   <h2 id="howto-title">遊び方</h2>
   <div id="howto-content" class="howto-content" tabindex="0" role="region" aria-label="遊び方の説明">
     <section class="howto-section">
-      <h3>パーシヴァル</h3>
+      <h3>VSパーシヴァル</h3>
       <p>
         十字キーでランぬを操作して<br>
         パーシヴァルがかくしたおやつをめざせ！
       </p>
     </section>
     <section class="howto-section">
-      <h3>ヴェイン</h3>
+      <h3>VSヴェイン</h3>
       <p>
         十字キーまたはボタンでランぬを操作して<br>
         散らかった本を避け<br>
@@ -301,7 +298,7 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
       </p>
     </section>
     <section class="howto-section">
-      <h3>ジークフリートさん（通常／HL）</h3>
+      <h3>VSジークフリートさん（通常／HL）</h3>
       <p>
         十字キーでランぬを操作して<br>
         ジークフリートさんがくりだす剣を回避し<br>
@@ -2928,7 +2925,14 @@ function createLannuClearCelebration() {
     });
     for (const key of ['home', 'training', 'campaign', 'records', 'game']) $(key + '-screen').hidden = page !== key;
     if (page === 'records') recordRoom.render();
+    if (page === 'campaign') renderCampaignBest();
     window.scrollTo(0, 0);
+  }
+  function renderCampaignBest() {
+    for (const [suffix, key] of [['normal', 'campaign_normal'], ['hl', 'campaign_hl']]) {
+      const best = modeRecord(key).best;
+      $('campaign-best-' + suffix).textContent = best ? number(best.score) + '点' : '—';
+    }
   }
   function createToken() {
     return typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2);
@@ -2968,7 +2972,12 @@ function createLannuClearCelebration() {
     const encode = object => JSON.stringify(object).replace(/</g, '\\u003c');
     const source = sources[key].replace('<head>', '<head><base href="' + base.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">');
     frame.title = 'ランぬクエスト VS' + def.label;
-    $('stage-label').textContent = (run.campaign ? (run.index + 1) + '/3　' : '') + 'VS' + def.label;
+    const round = [
+      '第１回戦',
+      '第２回戦',
+      '第３回戦'
+    ];
+    $('stage-label').textContent = (run.campaign ? round[run.index] + '　' : '') + 'VS' + def.label;
     updateTotal();
     frame.style.height = '690px';
     frame.srcdoc = source.replace('</body>', '<script>window.LANNU_CONFIG=' + encode(config) + ';\n' + bridgeSource + '\n<' + '/script></body>');
