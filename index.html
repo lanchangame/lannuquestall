@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta property="og:title" content="ランぬ修行中！">
-    <meta name="description" content="修行にはげんでぬい界の頂点をめざせ！">
-    <meta property="og:description" content="修行にはげんでぬい界の頂点をめざせ！">
+    <meta property="og:title" content="ランぬクエスト統合版">
+    <meta name="description" content="めざせ3人抜き！最強のぬいをめざせ！">
+    <meta property="og:description" content="ランぬはまけない　つよいから">
     <meta property="og:image" content="https://allquests.lanchangame.com/image.png">
     <meta property="og:url" content="https://allquests.lanchangame.com/">
     <meta name="twitter:card" content="summary_large_image">
@@ -392,12 +392,7 @@ body[data-page=game] .app{width:328px;border:0;background:transparent;padding:0;
   </div>
 </dialog>
 
-<!--
-表示する対戦相手のセリフ
-clear: 高得点・中得点・低得点の順
-lose: ライフ切れ
-time: 時間切れ
--->
+
 <script type="application/json" id="comment-pools">
 {
   "percival": {
@@ -562,14 +557,7 @@ time: 時間切れ
   }
 }
 </script>
-<!--
-表示するランぬのセリフ
-clear: 高得点・中得点・低得点の順
-lose: ライフ切れ
-time: 時間切れ
-ready: 記録がないとき
-3連戦の通常・HL共通のセリフはcampaign_normalを編集する。
--->
+
 <script type="application/json" id="lannu-comment-pools">
 {
   "percival": {
@@ -862,7 +850,7 @@ ready: 記録がないとき
   }
 }
 </script>
-<!-- ゲーム本体。各文字列は元のHTMLの1行。結果のセリフは上の2つのセリフ欄を使用する。 -->
+
 <script type="application/json" id="game-sources">
 {
   "percival": [
@@ -876,8 +864,8 @@ ready: 記録がないとき
     "    ",
     "    <meta property=\"og:title\" content=\"ランぬクエスト VSパーシヴァル\">",
     "    <meta property=\"og:description\" content=\"パーシヴァルの炎を回避し、おやつをめざせ！\">",
-    "    <meta property=\"og:image\" content=\"https://lanchangame.github.io/lannuquestvsp/image.png\">",
-    "    <meta property=\"og:url\" content=\"https://lanchangame.github.io/lannuquestvsp/\">",
+    "    <meta property=\"og:image\" content=\"https://allquests.lanchangame.com/image.png\">",
+    "    <meta property=\"og:url\" content=\"https://allquests.lanchangame.com/\">",
     "    <meta name=\"twitter:card\" content=\"summary_large_image\">",
     "    ",
     "    <style>",
@@ -918,7 +906,7 @@ ready: 記録がないとき
     "        .credit-item { margin:0 10px; display:inline-block; }",
     "    </style>",
     "<style>",
-    "/* 各ゲームの元CSSに、統合に必要な調整だけを追加する。 */",
+    " ",
     "html{background:#ecf0f1}",
     "body{min-height:0;padding:0;margin:0;overflow:hidden;align-items:flex-start;background:#ecf0f1;font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif}",
     "#legacy-shell{display:flex;flex-direction:column;align-items:center;width:328px;transform:scale(var(--game-scale,1));transform-origin:top left}",
@@ -1155,7 +1143,7 @@ ready: 記録がないとき
     "            ",
     "            dialogTitle.innerText=\"★CLEAR!★\"; ",
     "            dialogText.innerHTML=`うまそうないちごだ！<br><br>${e.replace(/\\n/g,'<br>')}<br><br>タイム: ${t}秒 / スコア: ${finalScore}点`;",
-    "            shareText=`【非公式同人ゲーム ランぬクエストVSパーシヴァル】をクリア！ 評価: ${e.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストパーシヴァル戦 https://lannuquestvsp.lanchangame.com`;",
+    "            shareText=`【非公式同人ゲーム ランぬクエストVSパーシヴァル】をクリア！ 評価: ${e.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストパーシヴァル戦 https://allquests.lanchangame.com/`;",
     "            inputArea.style.display=\"block\"; ",
     "            btnSave.style.display=btnShare.style.display=\"block\"; ",
     "            btnRetry.style.display=\"none\";",
@@ -1193,8 +1181,8 @@ ready: 記録がないとき
     "    <title>ランぬクエスト VSヴェイン</title>",
     "    <meta property=\"og:title\" content=\"ランぬクエスト VSヴェイン（にたどり端くまでに俺が散らかした本）\">",
     "    <meta property=\"og:description\" content=\"なんでこんなに本が散らかってるんだ！？\">",
-    "    <meta property=\"og:image\" content=\"https://lanchangame.github.io/lannuquestvsv/image.png\">",
-    "    <meta property=\"og:url\" content=\"https://lanchangame.github.io/lannuquestvsv/\">",
+    "    <meta property=\"og:image\" content=\"https://allquests.lanchangame.com/image.png\">",
+    "    <meta property=\"og:url\" content=\"https://allquests.lanchangame.com/\">",
     "    <meta name=\"twitter:card\" content=\"summary_large_image\">",
     "",
     "    ",
@@ -1236,7 +1224,7 @@ ready: 記録がないとき
     "        .credit-item { margin:0 10px; display:inline-block; }",
     "    </style>",
     "<style>",
-    "/* 各ゲームの元CSSに、統合に必要な調整だけを追加する。 */",
+    " ",
     "html{background:#ecf0f1}",
     "body{min-height:0;padding:0;margin:0;overflow:hidden;align-items:flex-start;background:#ecf0f1;font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif}",
     "#legacy-shell{display:flex;flex-direction:column;align-items:center;width:328px;transform:scale(var(--game-scale,1));transform-origin:top left}",
@@ -1465,7 +1453,7 @@ ready: 記録がないとき
     "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`うまそうなクッキーだ！<br><br>${rating.replace(/\\n/g,'<br>')}<br><br>タイム: ${t}秒 / スコア: ${finalScore}点`;",
     "            ",
     "            const shareRating = rating.replace(/<br>/g, ' ');",
-    "            shareText=`【非公式同人ゲーム ランぬクエストVSヴェイン】をクリア！ 評価: ${shareRating.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストヴェイン戦 https://lannuquestvsv.lanchangame.com`;",
+    "            shareText=`【非公式同人ゲーム ランぬクエストVSヴェイン】をクリア！ 評価: ${shareRating.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストヴェイン戦 https://allquests.lanchangame.com/`;",
     "            ",
     "            inputArea.style.display=\"block\"; btnSave.style.display=btnShare.style.display=\"block\"; btnRetry.style.display=\"none\";",
     "        }",
@@ -1505,8 +1493,8 @@ ready: 記録がないとき
     "",
     "    <meta property=\"og:title\" content=\"ランぬクエスト VSジークフリートさん\">",
     "    <meta property=\"og:description\" content=\"今こそジークフリートさんに並び立つときだぞ！\">",
-    "    <meta property=\"og:image\" content=\"https://lanchangame.github.io/lannuquestvsg/image.png\">",
-    "    <meta property=\"og:url\" content=\"https://lanchangame.github.io/lannuquestvsg/\">",
+    "    <meta property=\"og:image\" content=\"https://allquests.lanchangame.com/image.png\">",
+    "    <meta property=\"og:url\" content=\"https://allquests.lanchangame.com/\">",
     "    <meta name=\"twitter:card\" content=\"summary_large_image\">",
     "",
     "    ",
@@ -1563,7 +1551,7 @@ ready: 記録がないとき
     "        .credit-item { margin:0 10px; display:inline-block; }",
     "    </style>",
     "<style>",
-    "/* 各ゲームの元CSSに、統合に必要な調整だけを追加する。 */",
+    " ",
     "html{background:#ecf0f1}",
     "body{min-height:0;padding:0;margin:0;overflow:hidden;align-items:flex-start;background:#ecf0f1;font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif}",
     "#legacy-shell{display:flex;flex-direction:column;align-items:center;width:328px;transform:scale(var(--game-scale,1));transform-origin:top left}",
@@ -1836,7 +1824,7 @@ ready: 記録がないとき
     "            finalScore=hasContinued ? 0 : Math.max(100,50000-Math.floor(((lannuNow()-startTime)/1000)*1200)-damagePenalty+dodgeBonus);",
     "            let r = hasContinued ? \"【コンティニューしてクリア】\\n次は一度も倒れずに並び立ってみせろ！\" : (finalScore>=22000?\"★★★\\n強くなったな、フェードラッヘは安泰だ\":finalScore>=10000?\"★★☆\\nなかなかやるな、ランスロット\":\"★☆☆\\nもっと手合わせをしてやろうか？\");",
     "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`フェードラッヘはまかせてください！<br><br>${r.replace(/\\n/g,'<br>')}<br><br>タイム: ${((lannuNow()-startTime)/1000).toFixed(1)}秒 / スコア: ${finalScore}点`;",
-    "            shareText=`【非公式同人ゲーム ランぬクエストVSジークフリートさん】をクリア！ 評価: ${r.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストジークフリートさん戦 https://lannuquestvsg.lanchangame.com`;",
+    "            shareText=`【非公式同人ゲーム ランぬクエストVSジークフリートさん】をクリア！ 評価: ${r.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストジークフリートさん戦 https://allquests.lanchangame.com/`;",
     "            inputArea.style.display=\"block\"; btnSave.style.display=btnShare.style.display=\"block\"; btnRetry.style.display=\"none\";",
     "        }",
     "",
@@ -1863,8 +1851,8 @@ ready: 記録がないとき
     "    <title>ランぬクエスト VSジークフリートさんＨＬ</title>",
     "    <meta property=\"og:title\" content=\"ランぬクエスト VSジークフリートさんHL\">",
     "    <meta property=\"og:description\" content=\"手加減なしで行くぞ、ランスロット！\">",
-    "    <meta property=\"og:image\" content=\"https://lanchangame.github.io/lannuquestvsghl/image.png\">",
-    "    <meta property=\"og:url\" content=\"https://lanchangame.github.io/lannuquestvsghl/\">",
+    "    <meta property=\"og:image\" content=\"https://allquests.lanchangame.com/image.png\">",
+    "    <meta property=\"og:url\" content=\"https://allquests.lanchangame.com/\">",
     "    <meta name=\"twitter:card\" content=\"summary_large_image\">",
     "    <style>",
     "        body { margin:0; background:#0d0d0d; display:flex; flex-direction:column; align-items:center; min-height:100vh; overflow-y:auto; overflow-x:hidden; font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif; padding:20px 0 50px; touch-action:manipulation; }",
@@ -1917,7 +1905,7 @@ ready: 記録がないとき
     "        .credit-item { margin:0 10px; display:inline-block; }",
     "    </style>",
     "<style>",
-    "/* 各ゲームの元CSSに、統合に必要な調整だけを追加する。 */",
+    " ",
     "html{background:#ecf0f1}",
     "body{min-height:0;padding:0;margin:0;overflow:hidden;align-items:flex-start;background:#ecf0f1;font-family:'Helvetica Neue',Arial,'Hiragino Kaku Gothic ProN','Hiragino Sans',Meiryo,sans-serif}",
     "#legacy-shell{display:flex;flex-direction:column;align-items:center;width:328px;transform:scale(var(--game-scale,1));transform-origin:top left}",
@@ -2253,7 +2241,7 @@ ready: 記録がないとき
     "            finalScore=hasContinued ? 0 : Math.max(100,50000-Math.floor(((lannuNow()-startTime)/1000)*800)-damagePenalty+dodgeBonus);",
     "            let r = hasContinued ? \"【コンティニューしてクリア】\\n次は一度も倒れずに並び立ってみせろ！\" : (finalScore>=40000?\"★★★\\n強くなったな、フェードラッヘは安泰だ\":finalScore>=30000?\"★★☆\\nなかなかやるな、ランスロット\":\"★☆☆\\nもっと手合わせをしてやろうか？\");",
     "            dialogTitle.innerText=\"★CLEAR!★\"; dialogText.innerHTML=`フェードラッヘはまかせてください！<br><br>${r.replace(/\\n/g,'<br>')}<br><br>タイム: ${((lannuNow()-startTime)/1000).toFixed(1)}秒 / スコア: ${finalScore}点`;",
-    "            shareText=`【非公式同人ゲーム ランぬクエストVSジークフリートさんＨＬ】をクリア！ 評価: ${r.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストジークフリートさん戦ハイレベル https://lannuquestvsghl.lanchangame.com`;",
+    "            shareText=`【非公式同人ゲーム ランぬクエストVSジークフリートさんＨＬ】をクリア！ 評価: ${r.replace(/\\n/g,'')} スコア: ${finalScore}点 #ランぬクエストジークフリートさん戦ハイレベル https://allquests.lanchangame.com/`;",
     "            inputArea.style.display=\"block\"; btnSave.style.display=btnShare.style.display=\"block\"; btnRetry.style.display=\"none\";",
     "        }",
     "",
@@ -2301,7 +2289,7 @@ ready: 記録がないとき
   let pauseTime = null;
   let transientIntervals = [];
   let actionPending = false;
-  // Safariでも通知元が子画面のままになるよう、postMessageをreturnしない。
+   
   const post = (type, data = {}) => {
     parent.postMessage({ namespace: 'lannu-stage', token: config.token, type, ...data }, '*');
   };
@@ -2357,7 +2345,7 @@ ready: 記録がないとき
   };
   const originalSound = playSE;
   playSE = function (type) {
-    try { originalSound(type); } catch { /* 音声APIがない環境でもゲームは続行する。 */ }
+    try { originalSound(type); } catch {   }
     if (type === 'damage') {
       viewport.classList.remove('stage-hit'); void viewport.offsetWidth; viewport.classList.add('stage-hit');
     }
@@ -2827,7 +2815,7 @@ function createLannuRecordRoom(options) {
           const file = new File([blob], 'lannu-records.png', { type: 'image/png' });
           if (navigator.canShare({ files: [file] })) { exportFile = file; $('record-share-image').hidden = false; }
         }
-      } catch { /* 共有に非対応でも、プレビューとダウンロードを使用できる。 */ }
+      } catch {   }
     } catch {
       if (generation === exportGeneration) {
         const message = 'PNGを作成できませんでした。閉じて、もう一度お試しください。';
@@ -2857,7 +2845,7 @@ function createLannuRecordRoom(options) {
     }
     lines.push('#ランぬクエスト');
     const url = new URL('https://twitter.com/intent/tweet'); url.searchParams.set('text', lines.join('\n'));
-    if (/^https?:$/.test(location.protocol)) url.searchParams.set('url', location.href.split('#')[0]);
+    url.searchParams.set('url', 'https://allquests.lanchangame.com/');
     window.open(url.href, '_blank', 'noopener,noreferrer');
   }
   $('record-png').onclick = savePng;
@@ -3099,7 +3087,7 @@ function createLannuClearCelebration() {
       maxLife: run.maxLife, multiplier: key === 'siegfried_hl' ? 1.5 : 1,
       thresholds: def.thresholds, greeting: def.greeting, comments: comments[run.campaign && key === 'siegfried_hl' ? 'siegfried' : key],
       name: records.name || 'ランぬ', ranking: modeRecord(key).ranks,
-      shareUrl: /^https?:$/.test(location.protocol) ? location.href.split('#')[0] : ''
+      shareUrl: 'https://allquests.lanchangame.com/'
     };
     const base = new URL('assets/' + key + '/', document.baseURI).href;
     const encode = object => JSON.stringify(object).replace(/</g, '\\u003c');
